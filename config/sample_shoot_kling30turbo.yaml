@@ -1,0 +1,12 @@
+# 속도 후보: Kling 3.0 Turbo — 8 s $0.67. "turbo" 티어. 720p $0.0839/s, 1080p $0.1049/s.
+video:
+  provider: higgsfield
+  resolution: 720p
+  duration_s: 8
+  aspect_ratio: "9:16"
+  loop_seamless_first_last: false
+  image_url_base: ""
+  higgsfield:
+    model: kling-video/v3.0-turbo/image-to-video
+postprocess:
+  repeat: 3

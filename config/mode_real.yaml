@@ -1,0 +1,14 @@
+# 실제 모드: Muse 2 + Higgsfield(Kling 4.0 flash) + DNP 프린터.   mindroom run --mode real
+# 장비별 값(프린터 이름, access_key, 저장 폴더)은 config/local.yaml 에 둔다.
+eeg:
+  source: brainflow
+video:
+  provider: higgsfield
+  higgsfield:
+    model: kling-video/v4.0-flash/image-to-video
+mindroom:
+  mode: real
+  generation:
+    provider: higgsfield
+  printer:
+    driver: windows

@@ -1,0 +1,71 @@
+# 영상 프롬프트 재료. 완성 문장 = 템플릿의 {world_style} {slot1} {slot2} 를 채운 것 + config 의 video.prompt_style.
+# ⚠️ 전부 임시(draft)다. Kling 4.0 flash 로 실제 검증한 "핵심 프롬프트 30종" 이 확정되면 templates 를 교체한다.
+#
+# 오브젝트 슬롯은 역할이 다르다 (docs/08): slot1 = 생물, slot2 = 환경 요소.
+# 모든 템플릿·오브젝트는 "가장 덜 쓰인 것 우선"으로 뽑힌다 (mindroom.fair).
+
+draft: true
+
+# 세계관별 고정 묘사와 오브젝트 풀. 키는 assets/products.yaml 의 id.
+worlds:
+  peach_hills:
+    style: "Soft rolling pink peach hills under a pastel sky, dreamy and sweet"
+    slot1: ["a flamingo", "a white rabbit", "a pair of butterflies", "a small songbird", "a fawn", "a ladybug", "a fluffy lamb", "a hummingbird"]
+    slot2: ["drifting peach blossoms", "floating soap bubbles", "swaying tall grass", "slow moving pastel clouds", "falling petals", "glittering dew", "a ribbon in the breeze", "soft sunbeams"]
+  fleur_forest:
+    style: "A forest of giant tulips with a bright open sky, lush moss on the ground"
+    slot1: ["a white rabbit", "a bumblebee", "a deer", "a bluebird", "a squirrel", "a butterfly", "a hedgehog", "a dragonfly"]
+    slot2: ["swaying giant tulip petals", "floating pollen", "rippling leaves", "sun rays between the stems", "dew drops on petals", "a gentle breeze through moss", "drifting seeds", "small ground flowers"]
+  eau_swamp:
+    style: "A violet misty swamp with tall bare trees, a stilt cabin and a small boat on still water"
+    slot1: ["a deer", "a squirrel", "an owl", "fireflies", "a heron", "a frog", "a moth", "a swan"]
+    slot2: ["rising motes of light", "slow ripples", "drifting fog", "still reeds", "a glowing lantern", "moonlight on the water", "falling leaves", "a rocking boat"]
+  cloud_coast:
+    style: "A pale beige sand coast where white clouds roll in like ocean waves under a clear sky"
+    slot1: ["a zebra", "a seagull", "a white horse", "a crab", "a pelican", "a sandpiper", "a white cat", "a dolphin far away"]
+    slot2: ["white parasols in the breeze", "rolling cloud waves", "blowing sand", "a fluttering linen cloth", "sun glitter", "a drifting kite", "soft sea mist", "striped beach chairs"]
+  rose_garden:
+    style: "A maze garden of deep red roses with velvet drapes and dramatic light"
+    slot1: ["a leopard", "a black cat", "a peacock", "a red butterfly", "a raven", "a white dove", "a fox", "a hummingbird"]
+    slot2: ["falling rose petals", "swaying velvet curtains", "rain drops on petals", "candle flames", "a slow fountain", "drifting perfume mist", "climbing vines", "a swinging gate"]
+  world_06:
+    style: "A dreamlike fragrance landscape with soft glowing light"
+    slot1: ["a small bird", "a butterfly", "a white rabbit", "a deer", "a cat", "a firefly swarm", "a swan", "a fox"]
+    slot2: ["drifting petals", "soft mist", "floating light particles", "gentle ripples", "swaying grass", "slow clouds", "falling leaves", "sun rays"]
+
+# 템플릿 30개. quadrants 에 적힌 분면에서만 뽑힌다. 페이싱 문구를 문장 안에 직접 넣는다.
+templates:
+  # ── 설렘 (flutter): 밝고 활기찬, 위로 오르는 움직임 ──
+  - {id: f01, quadrants: [flutter], text: "{world_style}. Warm light breaks through and everything sparkles. {slot1} moves lightly through the scene while {slot2} rise upward. Rising, lively pace with a gentle upward camera rise"}
+  - {id: f02, quadrants: [flutter], text: "{world_style}. A bright breeze sweeps across the scene. {slot1} turns toward the light as {slot2} swirl around. Playful, lively pace with a slow push-in"}
+  - {id: f03, quadrants: [flutter], text: "{world_style}. Sunlight flares and colors bloom brighter. {slot1} hops forward while {slot2} dance in the air. Joyful, bouncing pace with a smooth forward glide"}
+  - {id: f04, quadrants: [flutter], text: "{world_style}. Light particles burst softly from the center. {slot1} looks up as {slot2} lift off the ground. Uplifting pace with a slow upward tilt"}
+  - {id: f05, quadrants: [flutter], text: "{world_style}. The scene awakens with shimmering highlights. {slot1} circles once while {slot2} flutter quickly. Bright, energetic pace with a gentle orbit"}
+  - {id: f06, quadrants: [flutter], text: "{world_style}. A wave of warm color spreads outward. {slot1} steps into the light and {slot2} sparkle. Lively pace with a slow dolly forward"}
+  - {id: f07, quadrants: [flutter], text: "{world_style}. Petals and light lift together on a rising breeze. {slot1} leaps gently while {slot2} trail behind. Buoyant pace with a rising camera"}
+  - {id: f08, quadrants: [flutter], text: "{world_style}. Morning light pours in and the air glitters. {slot1} moves closer as {slot2} drift upward. Bright, flowing pace with a soft push-in"}
+  # ── 편안함 (comfort): 따뜻하고 느린 ──
+  - {id: c01, quadrants: [comfort], text: "{world_style}. A warm amber glow settles over the scene. {slot1} rests quietly while {slot2} move slowly. Calm, unhurried pace with an almost static camera"}
+  - {id: c02, quadrants: [comfort], text: "{world_style}. Soft golden haze fills the air. {slot1} settles down as {slot2} sway gently. Slow, cozy pace with a gentle zoom out"}
+  - {id: c03, quadrants: [comfort], text: "{world_style}. Late afternoon light warms every surface. {slot1} breathes slowly while {slot2} drift lazily. Relaxed pace with a very slow lateral drift"}
+  - {id: c04, quadrants: [comfort], text: "{world_style}. A gentle warmth spreads like a blanket. {slot1} curls up as {slot2} barely move. Soft, soothing pace with a still camera"}
+  - {id: c05, quadrants: [comfort], text: "{world_style}. Light softens into a tender glow. {slot1} watches calmly while {slot2} float past. Unhurried pace with a slow push-in"}
+  - {id: c06, quadrants: [comfort], text: "{world_style}. Everything rests in warm, quiet light. {slot1} blinks slowly and {slot2} settle. Peaceful pace with a subtle zoom out"}
+  - {id: c07, quadrants: [comfort], text: "{world_style}. A soft breeze carries warm light across the scene. {slot1} leans into it as {slot2} sway. Gentle pace with a slow orbit"}
+  - {id: c08, quadrants: [comfort], text: "{world_style}. Golden dust hangs in still air. {slot1} sits at ease while {slot2} glow softly. Calm pace with a nearly static camera"}
+  # ── 또렷함 (clarity): 선명하고 대비 강한 ──
+  - {id: k01, quadrants: [clarity], text: "{world_style}. Sharp light cuts across the scene with crisp shadows. {slot1} turns its head as {slot2} streak past. Alert, crisp pace with a slow deliberate dolly"}
+  - {id: k02, quadrants: [clarity], text: "{world_style}. Colors snap into high contrast and every edge is defined. {slot1} stands tall while {slot2} move with precision. Focused pace with a steady push-in"}
+  - {id: k03, quadrants: [clarity], text: "{world_style}. A clear beam of light sweeps through. {slot1} steps forward with intent as {slot2} flicker sharply. Clear, awake pace with a smooth tracking move"}
+  - {id: k04, quadrants: [clarity], text: "{world_style}. The air clears and details sharpen. {slot1} looks straight ahead while {slot2} ripple in defined lines. Poised pace with a slow forward glide"}
+  - {id: k05, quadrants: [clarity], text: "{world_style}. Strong light and deep shadow alternate rhythmically. {slot1} moves decisively as {slot2} pulse. Confident pace with a deliberate dolly"}
+  - {id: k06, quadrants: [clarity], text: "{world_style}. A cool bright light outlines every shape. {slot1} pauses, alert, while {slot2} cut through the frame. Crisp pace with a slow tilt up"}
+  - {id: k07, quadrants: [clarity], text: "{world_style}. Contrast deepens and highlights gleam. {slot1} holds a proud pose as {slot2} sweep by. Vivid, precise pace with a slow orbit"}
+  # ── 차분함 (calm): 잔잔하고 가라앉은 ──
+  - {id: m01, quadrants: [calm], text: "{world_style}. Dense still haze hangs over the scene. {slot1} stays almost motionless among {slot2}. Very slow, quiet pace with a barely moving camera"}
+  - {id: m02, quadrants: [calm], text: "{world_style}. Deep muted light settles low. {slot1} lowers its head as {slot2} drift down slowly. Hushed pace with a slow downward drift"}
+  - {id: m03, quadrants: [calm], text: "{world_style}. The scene dims into deep quiet tones. {slot1} waits in stillness while {slot2} barely stir. Quiet, deep pace with a still camera"}
+  - {id: m04, quadrants: [calm], text: "{world_style}. Twilight color pools in the distance. {slot1} gazes far away as {slot2} sink gently. Slow, contemplative pace with a slow zoom out"}
+  - {id: m05, quadrants: [calm], text: "{world_style}. A single soft light glows in the dark. {slot1} rests beside it while {slot2} hover. Still, meditative pace with a very slow push-in"}
+  - {id: m06, quadrants: [calm], text: "{world_style}. Low mist moves like a slow breath. {slot1} stands quietly and {slot2} fade in and out. Gentle, subdued pace with a slow lateral drift"}
+  - {id: m07, quadrants: [calm], text: "{world_style}. Deep shadows and soft glimmers share the frame. {slot1} closes its eyes as {slot2} settle. Tranquil pace with an almost static camera"}

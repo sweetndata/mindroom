@@ -1,0 +1,14 @@
+# 속도/가격 후보: MAGI-2 — 8 s $0.64 (USD 0.08/s). **1080p 전용**.
+# 1080p 는 LED 캔버스(640x1024)로 축소되므로 업스케일 손실이 없다.
+# 제약: "1 concurrent generation per account" — 관람이 한 번에 한 명씩이면 문제되지 않는다.
+video:
+  provider: higgsfield
+  resolution: 1080p                # MAGI-2 는 1080p 만 허용
+  duration_s: 8
+  aspect_ratio: "9:16"
+  loop_seamless_first_last: false
+  image_url_base: ""
+  higgsfield:
+    model: sand/magi-2/image-to-video
+postprocess:
+  repeat: 3

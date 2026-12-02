@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>뇌파 비주얼라이저 — 디자인 가이드와 예시</title>
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  :root {
+    --bg: #F7F6F9; --ink: #1E1A26; --muted: #6A6475; --line: #E3DFEA; --paper: #fff;
+    --accent: #6B3FA0; --rose: #E2507A; --mint: #2FA893; --gold: #E9A93B; --sky: #4C8DF6; --peach: #FF9E7A;
+    --dark: #120E1A; --dark2: #1C1626; --dark3: #2A2238;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ccc; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: keep-all; }
+  .page { width: 297mm; height: 210mm; background: var(--bg); position: relative; overflow: hidden; page-break-after: always; break-after: page; padding: 12mm 15mm 16mm; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .page { margin: 8mm auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.18); } }
+  .kicker { font-size: 10pt; font-weight: 700; color: var(--accent); letter-spacing: .08em; }
+  h1 { font-size: 24pt; line-height: 1.25; margin: 1.5mm 0 0; font-weight: 800; letter-spacing: -.01em; }
+  .lead { font-size: 11.5pt; color: var(--muted); margin: 2.5mm 0 0; line-height: 1.55; max-width: 230mm; text-wrap: balance; }
+  .foot { position: absolute; left: 15mm; right: 15mm; bottom: 6.5mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #A09AAC; }
+  .body { flex: 1; min-height: 0; margin-top: 5mm; display: flex; gap: 7mm; }
+  .col { display: flex; flex-direction: column; gap: 3.5mm; min-width: 0; }
+  .card { background: var(--paper); border: .3mm solid var(--line); border-radius: 4mm; padding: 4mm 5mm; }
+  .card h3 { margin: 0 0 1.2mm; font-size: 11.5pt; font-weight: 800; }
+  .card p, .card li { margin: 0; font-size: 9.6pt; color: var(--muted); line-height: 1.55; }
+  .card ul { margin: 0; padding-left: 4.2mm; }
+  code, .mono { font-family: Consolas, "D2Coding", monospace; font-size: 8.6pt; background: #EEEAF5; color: #4A2B78; border-radius: 1mm; padding: .2mm 1.2mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.4pt; }
+  th { text-align: left; font-size: 8.6pt; color: var(--muted); font-weight: 700; padding: 1.6mm 2mm; border-bottom: .4mm solid var(--ink); }
+  td { padding: 1.9mm 2mm; border-bottom: .25mm solid var(--line); vertical-align: top; line-height: 1.45; }
+  td b { font-weight: 800; }
+  .shot { border-radius: 2.5mm; overflow: hidden; background: var(--dark); border: .3mm solid #000; display: block; width: 100%; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .cap { font-size: 9.6pt; font-weight: 800; margin: 1.6mm 0 .4mm; }
+  .cap small { font-weight: 500; color: var(--muted); font-size: 8.8pt; margin-left: 1.5mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm 6mm; margin-top: 5mm; }
+  .cover { background: var(--dark); color: #fff; justify-content: center; }
+  .cover h1 { font-size: 40pt; color: #fff; }
+  .cover .lead { color: #BDB3CC; font-size: 14pt; }
+  .cover .kicker { color: var(--peach); font-size: 11.5pt; }
+  .pill { display: inline-block; border-radius: 99px; padding: .5mm 2.6mm; font-size: 8.6pt; font-weight: 700; }
+  .ok { background: #DDF4EF; color: #1F8D7B; } .no { background: #FDE5EC; color: #C22F5B; } .tip { background: #EFE7F8; color: #5A2F92; }
+  svg text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  .num { display: inline-flex; width: 6mm; height: 6mm; border-radius: 50%; background: var(--rose); color: #fff; font-weight: 800; font-size: 9pt; align-items: center; justify-content: center; margin-right: 1.6mm; flex: none; }
+  .legend { display: grid; grid-template-columns: 1fr; gap: 2.2mm; }
+  .legend div { display: flex; align-items: flex-start; font-size: 9.6pt; line-height: 1.45; }
+  .legend b { font-weight: 800; display: block; }
+  .legend span { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="page cover">
+  <svg viewBox="0 0 600 420" style="position:absolute; right:9mm; top:50mm; height:106mm" aria-hidden="true">
+    <rect x="10" y="10" width="580" height="330" rx="14" fill="#1C1626" stroke="#3A2E4F" stroke-width="2"/>
+    <rect x="270" y="340" width="60" height="44" fill="#3A2E4F"/><rect x="200" y="382" width="200" height="12" rx="6" fill="#3A2E4F"/>
+    <g fill="none" stroke-width="3" stroke-linecap="round">
+      <path d="M36 80 q12 -30 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#2FA893"/>
+      <path d="M36 130 q9 -22 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" stroke="#E2507A"/>
+      <path d="M36 180 q15 -26 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#4C8DF6"/>
+      <path d="M36 230 q11 -18 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0 t22 0" stroke="#E9A93B"/>
+    </g>
+    <g fill="none" stroke-width="9" stroke-linecap="round">
+      <circle cx="400" cy="90" r="30" stroke="#2A2238"/><path d="M400 60 a30 30 0 1 1 -28 41" stroke="#E2507A"/>
+      <circle cx="480" cy="90" r="30" stroke="#2A2238"/><path d="M480 60 a30 30 0 0 1 30 30" stroke="#2FA893"/>
+      <circle cx="560" cy="90" r="30" stroke="#2A2238" opacity="0"/>
+      <circle cx="400" cy="170" r="30" stroke="#2A2238"/><path d="M400 140 a30 30 0 1 1 -21 51" stroke="#4C8DF6"/>
+      <circle cx="480" cy="170" r="30" stroke="#2A2238"/><path d="M480 140 a30 30 0 0 1 21 51" stroke="#E9A93B"/>
+      <circle cx="400" cy="250" r="30" stroke="#2A2238"/><path d="M400 220 a30 30 0 0 1 28 19" stroke="#B58CFF"/>
+      <circle cx="480" cy="250" r="30" stroke="#2A2238"/><path d="M480 220 a30 30 0 1 1 -30 30" stroke="#FF9E7A"/>
+    </g>
+  </svg>
+  <div style="max-width:125mm">
+    <div class="kicker">LUVFUME POP-UP · 마음의 방</div>
+    <h1>뇌파<br>비주얼라이저</h1>
+    <p class="lead">55인치 화면 디자인 가이드와 동작 예시<br>UX 디자이너용</p>
+  </div>
+  <div class="foot" style="color:#6F6680"><span>화면 파일: web/visualizer/ · 계약: docs/12_api.md</span><span>2026. 12.</span></div>
+</section>
+
+<!-- 2. 이 화면이 하는 일 -->
+<section class="page">
+  <div class="kicker">01 · 역할</div>
+  <h1>머리띠가 읽은 반응을, 지켜보는 모두에게 보여 주는 화면</h1>
+  <p class="lead">손님 본인보다 <b>옆에서 기다리는 사람들</b>이 더 오래 봅니다. "지금 뭔가 읽히고 있다"는 것이 3미터 밖에서도 느껴져야 합니다.</p>
+  <div class="body">
+    <svg viewBox="0 0 640 330" style="flex:1.25; min-width:0" preserveAspectRatio="xMidYMid meet">
+      <rect x="10" y="296" width="620" height="8" rx="4" fill="#E3DFEA"/>
+      <!-- 모니터 -->
+      <rect x="40" y="40" width="300" height="172" rx="8" fill="#120E1A"/><rect x="48" y="48" width="284" height="156" rx="3" fill="#1C1626"/>
+      <rect x="178" y="212" width="24" height="60" fill="#B9B2C6"/><rect x="130" y="270" width="120" height="10" rx="5" fill="#B9B2C6"/>
+      <g fill="none" stroke-width="2.4" stroke-linecap="round">
+        <path d="M60 78 q7 -16 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" stroke="#2FA893"/>
+        <path d="M60 106 q6 -12 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#E2507A"/>
+        <path d="M60 134 q8 -14 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" stroke="#4C8DF6"/>
+        <path d="M60 162 q6 -10 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#E9A93B"/>
+      </g>
+      <g fill="none" stroke-width="5" stroke-linecap="round">
+        <circle cx="232" cy="84" r="15" stroke="#2A2238"/><path d="M232 69 a15 15 0 1 1 -14 20" stroke="#E2507A"/>
+        <circle cx="272" cy="84" r="15" stroke="#2A2238"/><path d="M272 69 a15 15 0 0 1 15 15" stroke="#2FA893"/>
+        <circle cx="312" cy="84" r="15" stroke="#2A2238"/><path d="M312 69 a15 15 0 1 1 -10 26" stroke="#4C8DF6"/>
+        <circle cx="232" cy="128" r="15" stroke="#2A2238"/><path d="M232 113 a15 15 0 0 1 10 26" stroke="#E9A93B"/>
+        <circle cx="272" cy="128" r="15" stroke="#2A2238"/><path d="M272 113 a15 15 0 0 1 14 9" stroke="#B58CFF"/>
+        <circle cx="312" cy="128" r="15" stroke="#2A2238"/><path d="M312 113 a15 15 0 1 1 -15 15" stroke="#FF9E7A"/>
+      </g>
+      <text x="190" y="26" text-anchor="middle" font-size="15" font-weight="800" fill="#1E1A26">55인치 · 가로 · 약 121 × 68 cm</text>
+      <!-- 손님 -->
+      <g transform="translate(380 150)">
+        <rect x="8" y="96" width="64" height="10" rx="5" fill="#CFC8DB"/><rect x="14" y="104" width="7" height="40" rx="3.5" fill="#B9B2C6"/><rect x="59" y="104" width="7" height="40" rx="3.5" fill="#B9B2C6"/>
+        <path d="M16 100 Q14 66 26 60 H54 Q66 66 64 100 Z" fill="#E2507A"/>
+        <rect x="26" y="98" width="28" height="12" rx="5" fill="#3A2E45"/><rect x="28" y="106" width="10" height="38" rx="5" fill="#3A2E45"/><rect x="42" y="106" width="10" height="38" rx="5" fill="#3A2E45"/>
+        <circle cx="40" cy="36" r="20" fill="#F6D2B8"/><path d="M20 34 Q20 14 40 14 Q60 14 60 34 Q55 22 40 22 Q25 22 20 34 Z" fill="#2B2230"/>
+        <path d="M19 32 Q40 22 61 32" fill="none" stroke="#120E1A" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <text x="420" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#E2507A">손님 (1 m)</text>
+      <!-- 구경하는 사람들 -->
+      <g fill="#B9B2C6">
+        <g transform="translate(500 138)"><circle cx="22" cy="20" r="16"/><path d="M4 150 V70 Q4 44 22 44 Q40 44 40 70 V150 Z"/></g>
+        <g transform="translate(548 150)" opacity=".75"><circle cx="22" cy="20" r="15"/><path d="M5 138 V68 Q5 44 22 44 Q39 44 39 68 V138 Z"/></g>
+        <g transform="translate(592 142)" opacity=".5"><circle cx="20" cy="20" r="14"/><path d="M5 146 V66 Q5 44 20 44 Q35 44 35 66 V146 Z"/></g>
+      </g>
+      <text x="570" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#6A6475">기다리는 사람들 (3 m+)</text>
+      <path d="M352 126 H372" stroke="#2FA893" stroke-width="2.5" stroke-dasharray="3 6" stroke-linecap="round"/>
+    </svg>
+    <div class="col" style="flex:1">
+      <div class="card"><h3>보여 줘야 하는 것</h3><ul>
+        <li>뇌파가 <b>지금 실시간으로</b> 들어오고 있다는 느낌 (움직이는 파형)</li>
+        <li>여섯 가지 반응 지표가 오르내리는 모습</li>
+        <li>지금 어느 순서인지 (평소 상태 → 향 반응 → 분석 → 영상)</li>
+        <li>분석이 끝나는 순간의 <b>"감정 공개"</b> 연출</li></ul></div>
+      <div class="card"><h3>피해야 하는 것</h3><ul>
+        <li>병원 장비처럼 보이는 표현, 숫자가 빽빽한 표</li>
+        <li>"측정 실패", "신호 불량" 같은 말 — 문제 표시는 직원 태블릿에만</li>
+        <li>부정적으로 읽히는 낱말 (긴장·불안·졸음 경고 등)</li></ul></div>
+      <div class="card"><h3>조건</h3><p>화면 가득, 스크롤 없음. 어두운 배경. 1920×1080 기준이며 3840×2160 과 세로 설치에서도 깨지지 않아야 합니다. 14일 내내 켜 두므로 같은 자리에 오래 멈춰 있는 밝은 요소는 피합니다.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>뇌파 비주얼라이저 — 디자인 가이드</span><span>2</span></div>
+</section>
+
+<!-- 3. 화면 구성 -->
+<section class="page">
+  <div class="kicker">02 · 구성</div>
+  <h1>화면은 여섯 구역으로 나뉩니다</h1>
+  <p class="lead">아래는 현재 구현의 배치입니다. 구역의 <b>위치·크기·모양은 자유롭게 바꿔도</b> 되고, 각 구역에 들어오는 데이터만 그대로 쓰면 됩니다.</p>
+  <div class="body">
+    <svg viewBox="0 0 640 360" style="flex:1.9; min-width:0" preserveAspectRatio="xMidYMid meet">
+      <rect x="0" y="0" width="640" height="360" rx="10" fill="#120E1A"/>
+      <!-- 1 상단 -->
+      <rect x="14" y="12" width="612" height="48" rx="8" fill="#1C1626" stroke="#3A2E4F"/>
+      <text x="30" y="43" font-size="20" font-weight="800" fill="#fff">향기에 대한 반응을 읽는 중</text>
+      <rect x="470" y="24" width="142" height="24" rx="12" fill="#2A2238"/><text x="541" y="41" text-anchor="middle" font-size="12" fill="#CFC8DB">하늘 님 · BERRYBAIE EAU</text>
+      <!-- 2 파형 -->
+      <rect x="14" y="70" width="372" height="186" rx="8" fill="#1C1626" stroke="#3A2E4F"/>
+      <g fill="none" stroke-width="2.2" stroke-linecap="round">
+        <path d="M70 100 q8 -18 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" stroke="#2FA893"/>
+        <path d="M70 142 q6 -13 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#E2507A"/>
+        <path d="M70 184 q9 -16 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" stroke="#4C8DF6"/>
+        <path d="M70 226 q7 -11 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0" stroke="#E9A93B"/>
+      </g>
+      <g font-size="10" fill="#8F86A0"><text x="24" y="104">왼쪽 귀</text><text x="24" y="146">왼쪽 이마</text><text x="24" y="188">오른쪽 이마</text><text x="24" y="230">오른쪽 귀</text></g>
+      <!-- 3 대역 -->
+      <rect x="14" y="266" width="372" height="62" rx="8" fill="#1C1626" stroke="#3A2E4F"/>
+      <g fill="#B58CFF"><rect x="40" y="296" width="60" height="18" rx="3" opacity=".5"/><rect x="118" y="288" width="60" height="26" rx="3" opacity=".7"/><rect x="196" y="278" width="60" height="36" rx="3"/><rect x="274" y="292" width="60" height="22" rx="3" opacity=".8"/></g>
+      <g font-size="9" fill="#8F86A0" text-anchor="middle"><text x="70" y="324">느린 파</text><text x="304" y="324">빠른 파</text></g>
+      <!-- 4 지표 -->
+      <rect x="396" y="70" width="230" height="170" rx="8" fill="#1C1626" stroke="#3A2E4F"/>
+      <g fill="none" stroke-width="7" stroke-linecap="round">
+        <circle cx="436" cy="112" r="22" stroke="#2A2238"/><path d="M436 90 a22 22 0 1 1 -20 31" stroke="#E2507A"/>
+        <circle cx="511" cy="112" r="22" stroke="#2A2238"/><path d="M511 90 a22 22 0 0 1 22 22" stroke="#2FA893"/>
+        <circle cx="586" cy="112" r="22" stroke="#2A2238"/><path d="M586 90 a22 22 0 1 1 -15 38" stroke="#4C8DF6"/>
+        <circle cx="436" cy="188" r="22" stroke="#2A2238"/><path d="M436 166 a22 22 0 0 1 15 38" stroke="#E9A93B"/>
+        <circle cx="511" cy="188" r="22" stroke="#2A2238"/><path d="M511 166 a22 22 0 0 1 20 13" stroke="#B58CFF"/>
+        <circle cx="586" cy="188" r="22" stroke="#2A2238"/><path d="M586 166 a22 22 0 1 1 -22 22" stroke="#FF9E7A"/>
+      </g>
+      <g font-size="10" fill="#fff" text-anchor="middle" font-weight="700"><text x="436" y="116">집중</text><text x="511" y="116">각성</text><text x="586" y="116">이완</text><text x="436" y="192">긍정</text><text x="511" y="192">졸림</text><text x="586" y="192">흥미</text></g>
+      <!-- 5 좌표 -->
+      <rect x="396" y="250" width="230" height="78" rx="8" fill="#1C1626" stroke="#3A2E4F"/>
+      <path d="M511 258 V320 M420 289 H602" stroke="#3A2E4F" stroke-width="1.5"/>
+      <circle cx="548" cy="274" r="7" fill="#E2507A"/><circle cx="548" cy="274" r="13" fill="none" stroke="#E2507A" opacity=".4"/>
+      <g font-size="9" fill="#8F86A0"><text x="560" y="266">설렘</text><text x="560" y="316">편안함</text><text x="430" y="266">또렷함</text><text x="430" y="316">차분함</text></g>
+      <!-- 6 진행 -->
+      <g><rect x="14" y="338" width="612" height="10" rx="5" fill="#1C1626"/><rect x="14" y="338" width="300" height="10" rx="5" fill="#6B3FA0"/></g>
+      <!-- 번호 -->
+      <g font-size="12" font-weight="800" fill="#fff" text-anchor="middle">
+        <circle cx="14" cy="12" r="11" fill="#E2507A"/><text x="14" y="16">1</text>
+        <circle cx="14" cy="70" r="11" fill="#E2507A"/><text x="14" y="74">2</text>
+        <circle cx="14" cy="266" r="11" fill="#E2507A"/><text x="14" y="270">3</text>
+        <circle cx="396" cy="70" r="11" fill="#E2507A"/><text x="396" y="74">4</text>
+        <circle cx="396" cy="250" r="11" fill="#E2507A"/><text x="396" y="254">5</text>
+        <circle cx="626" cy="343" r="11" fill="#E2507A"/><text x="626" y="347">6</text>
+      </g>
+    </svg>
+    <div class="col" style="flex:1; justify-content:center">
+      <div class="legend">
+        <div><span class="num">1</span><div><b>상태 문구 · 이름</b><span>지금 무엇을 하는 중인지 한 줄. 이름과 향은 측정부터 종료까지만 표시</span></div></div>
+        <div><span class="num">2</span><div><b>실시간 파형</b><span>머리띠 네 지점의 신호. 가장 "살아 있어" 보여야 하는 부분</span></div></div>
+        <div><span class="num">3</span><div><b>느린 파 ~ 빠른 파</b><span>뇌파를 네 구간으로 나눈 비율 막대</span></div></div>
+        <div><span class="num">4</span><div><b>실시간 지표 6개</b><span>집중·각성·이완·긍정·졸림·흥미. 0~100, 50 이 평소</span></div></div>
+        <div><span class="num">5</span><div><b>감정 좌표</b><span>네 가지 느낌(설렘·편안함·또렷함·차분함) 위를 움직이는 점</span></div></div>
+        <div><span class="num">6</span><div><b>진행 표시</b><span>전체 순서 중 어디쯤인지, 남은 시간</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>뇌파 비주얼라이저 — 디자인 가이드</span><span>3</span></div>
+</section>
+
+<!-- 4. 상태별 예시 (실제 화면 캡처) -->
+<section class="page">
+  <div class="kicker">03 · 동작 예시</div>
+  <h1>순서에 따라 화면이 이렇게 바뀝니다</h1>
+  <p class="lead">현재 구현을 그대로 찍은 것입니다. 브라우저에서 <code>web/visualizer/index.html?demo=1&amp;state=이름</code> 으로 각 장면을 열어 볼 수 있습니다.</p>
+  <div class="grid3">
+    <div><span class="shot"><img src="img/vis_idle.jpg" alt=""></span><div class="cap">대기<small>state=idle</small></div></div>
+    <div><span class="shot"><img src="img/vis_wearing.jpg" alt=""></span><div class="cap">신호 확인<small>state=wearing</small></div></div>
+    <div><span class="shot"><img src="img/vis_consent.jpg" alt=""></span><div class="cap">평소 상태 읽기<small>state=consent · name · product</small></div></div>
+    <div><span class="shot"><img src="img/vis_measuring.jpg" alt=""></span><div class="cap">향 반응 읽기<small>state=measuring</small></div></div>
+    <div><span class="shot"><img src="img/vis_ready.jpg" alt=""></span><div class="cap">감정 공개<small>state=ready</small></div></div>
+    <div><span class="shot"><img src="img/vis_ad.jpg" alt=""></span><div class="cap">영상 감상 중<small>state=ad · intro · personal</small></div></div>
+  </div>
+  <div class="foot"><span>뇌파 비주얼라이저 — 디자인 가이드</span><span>4</span></div>
+</section>
+
+<!-- 5. 가장 중요한 두 장면 크게 -->
+<section class="page">
+  <div class="kicker">03 · 동작 예시</div>
+  <h1>가장 공들일 두 장면</h1>
+  <p class="lead">향을 맡는 5초와, 그 직후 감정이 공개되는 순간입니다. 현장에서 사람들이 사진을 찍는 장면이 될 가능성이 높습니다.</p>
+  <div class="body">
+    <div class="col" style="flex:1"><span class="shot"><img src="img/vis_measuring.jpg" alt=""></span>
+      <div class="card"><h3>향 반응 읽기 (약 5초)</h3><p>카운트다운과 함께 파형·지표가 가장 활발하게 움직입니다. 평소(50)에서 벗어나는 지표가 눈에 띄게.</p></div></div>
+    <div class="col" style="flex:1"><span class="shot"><img src="img/vis_ready.jpg" alt=""></span>
+      <div class="card"><h3>감정 공개</h3><p>네 가지 느낌 중 하나가 크게 나타납니다. 느낌마다 정해진 색이 있어 화면 전체 분위기가 바뀝니다.</p></div></div>
+  </div>
+  <div class="foot"><span>뇌파 비주얼라이저 — 디자인 가이드</span><span>5</span></div>
+</section>
+
+<!-- 6. 지표 6개 -->
+<section class="page">
+  <div class="kicker">04 · 데이터</div>
+  <h1>실시간 지표 여섯 개</h1>
+  <p class="lead">모두 0~100 사이 숫자로 초당 10번 들어옵니다. <b>50 이 그 사람의 평소 상태</b>이고, 대부분의 시간에는 35~65 사이에서 움직입니다.</p>
+  <div class="body">
+    <div class="col" style="flex:1.5">
+      <div class="card" style="padding:2mm 4mm 3mm">
+        <table>
+          <tr><th style="width:17%">화면 이름</th><th style="width:15%">데이터 이름</th><th>쉬운 뜻</th><th style="width:26%">표현 팁</th></tr>
+          <tr><td><b>집중</b></td><td><code>focus</code></td><td>한 곳에 주의를 모으는 정도</td><td>또렷한 선, 수렴하는 움직임</td></tr>
+          <tr><td><b>각성</b></td><td><code>arousal</code></td><td>깨어 있고 활성화된 정도</td><td>밝기·속도가 올라감</td></tr>
+          <tr><td><b>이완</b></td><td><code>relax</code></td><td>편안하게 풀어진 정도</td><td>느리고 부드러운 호흡</td></tr>
+          <tr><td><b>긍정</b></td><td><code>valence</code></td><td>좋다고 느끼는 쪽으로 기운 정도</td><td>따뜻한 색 쪽으로</td></tr>
+          <tr><td><b>졸림</b></td><td><code>drowsy</code></td><td>느린 파가 많아진 정도</td><td>낮고 잔잔하게. 경고처럼 보이지 않게</td></tr>
+          <tr><td><b>흥미</b></td><td><code>interest</code></td><td>몰입해서 보고 있는 정도</td><td>광고 영상 구간의 주인공 지표</td></tr>
+        </table>
+      </div>
+      <div class="card"><h3>네 가지 느낌과 색</h3>
+        <p><span class="pill" style="background:#FDE5EC;color:#C22F5B">설렘 flutter</span> <span class="pill" style="background:#FFF0D6;color:#A56D0B">편안함 comfort</span> <span class="pill" style="background:#DDF4EF;color:#1F8D7B">또렷함 clarity</span> <span class="pill" style="background:#EFE7F8;color:#5A2F92">차분함 calm</span><br>
+        색은 <code>assets/products.yaml</code> 의 <code>quadrant_labels</code> 에서 바꿉니다. 네 가지 모두 좋은 말로만 전달합니다.</p></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><h3>알아 둘 성질</h3><ul>
+        <li>값은 <b>조금씩 떨립니다</b>. 그대로 그리면 정신없으니 0.3~0.5초 정도 부드럽게 따라가게 하세요.</li>
+        <li>머리띠를 쓰기 전에도 값은 계속 들어옵니다(화면이 멈춰 보이지 않게). 그때는 50 근처입니다.</li>
+        <li>눈을 깜빡이거나 움직이면 순간적으로 튈 수 있습니다. 급한 변화는 한 박자 늦춰 표현하는 편이 안전합니다.</li>
+        <li>여섯 개가 서로 완전히 독립은 아닙니다(각성이 오르면 졸림은 내려가는 식).</li></ul></div>
+      <div class="card"><h3>문구 주의</h3><p>"감정을 정확히 읽는다"가 아니라 <b>"향에 대한 뇌 반응을 가장 가까운 느낌으로 해석한다"</b>가 맞는 표현입니다. 의학·진단처럼 읽히는 말은 쓰지 않습니다.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>뇌파 비주얼라이저 — 디자인 가이드</span><span>6</span></div>
+</section>
+
+<!-- 7. 데이터 → 화면 요소 -->
+<section class="page">
+  <div class="kicker">04 · 데이터</div>
+  <h1>무엇이 들어오고, 어디에 쓰이나</h1>
+  <p class="lead">화면은 서버가 보내 주는 두 종류의 메시지만 받습니다. 자세한 형식은 <code>docs/12_api.md</code> 5장에 있습니다.</p>
+  <div class="body">
+    <div class="col" style="flex:1.25">
+      <div class="card" style="padding:2mm 4mm 3mm">
+        <table>
+          <tr><th style="width:23%">들어오는 것</th><th style="width:19%">얼마나 자주</th><th>내용</th><th style="width:19%">쓰이는 구역</th></tr>
+          <tr><td><code>frame.wave</code></td><td>초당 10번</td><td>네 지점의 새 파형 조각 (초당 64점)</td><td>② 파형</td></tr>
+          <tr><td><code>frame.bands</code></td><td>초당 10번</td><td>느린 파~빠른 파 네 구간 비율 (합 1)</td><td>③ 막대</td></tr>
+          <tr><td><code>frame.metrics</code></td><td>초당 10번</td><td>지표 6개 (0~100)</td><td>④ 지표, ⑤ 좌표의 점</td></tr>
+          <tr><td><code>frame.quality</code></td><td>초당 10번</td><td>지점별 접촉 상태 good / noisy / flat</td><td>② 라벨의 작은 점</td></tr>
+          <tr><td><code>state.state / phase</code></td><td>바뀔 때 + 1초</td><td>지금 순서</td><td>① 문구, ⑥ 진행</td></tr>
+          <tr><td><code>state.countdown</code></td><td>〃</td><td>남은 시간 (향 맡는 5초 등)</td><td>①, ⑥</td></tr>
+          <tr><td><code>state.name / product</code></td><td>〃</td><td>이름, 고른 향 (측정~종료 구간만)</td><td>①</td></tr>
+          <tr><td><code>state.emotion</code></td><td>〃</td><td>분석 결과: 네 가지 느낌 중 하나</td><td>감정 공개, ⑤</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><h3>순서별 문구 (현재 값)</h3>
+        <table style="font-size:8.8pt">
+          <tr><td style="width:36%"><code>idle</code></td><td>뇌파를 기다리는 중</td></tr>
+          <tr><td><code>wearing</code></td><td>신호 확인 중</td></tr>
+          <tr><td><code>consent · name · product</code></td><td>평소 상태를 읽는 중</td></tr>
+          <tr><td><code>measuring</code></td><td>향기에 대한 반응을 읽는 중</td></tr>
+          <tr><td><code>ready</code></td><td>당신의 향기 감정: ○○</td></tr>
+          <tr><td><code>ad · intro</code></td><td>영상 감상 중 — 실시간 반응</td></tr>
+          <tr><td><code>personal</code></td><td>○○ 님만의 영상</td></tr>
+          <tr><td><code>finishing</code></td><td>감사합니다</td></tr>
+        </table></div>
+    </div>
+  </div>
+  <div class="foot"><span>뇌파 비주얼라이저 — 디자인 가이드</span><span>7</span></div>
+</section>
+
+<!-- 8. 고칠 수 있는 것 -->
+<section class="page">
+  <div class="kicker">05 · 작업 방법</div>
+  <h1>서버 없이, 파일 세 개만 고치면 됩니다</h1>
+  <p class="lead">빌드 도구가 없습니다. 파일을 고치고 브라우저를 새로고침하면 바로 보입니다.</p>
+  <div class="body">
+    <div class="col" style="flex:1">
+      <div class="card"><h3><span class="pill ok">자유롭게</span> 바꿔도 되는 것</h3><ul>
+        <li><code>web/visualizer/style.css</code> — 배치, 크기, 색, 글꼴, 움직임</li>
+        <li><code>web/visualizer/index.html</code> — 구역 구조, 문구</li>
+        <li><code>web/visualizer/app.js</code> 의 그리는 부분 — 파형·지표를 그리는 방식 전체</li>
+        <li><code>web/shared/tokens.css</code> — 세 화면이 함께 쓰는 색·글꼴 (<code>--mr-*</code>)</li></ul></div>
+      <div class="card"><h3><span class="pill no">그대로</span> 둬야 하는 것</h3><ul>
+        <li><code>web/shared/api.js</code> — 서버와 통신하는 부분</li>
+        <li>메시지의 이름과 모양 (<code>frame.metrics.focus</code> 등)</li>
+        <li>인터넷에서 불러오는 글꼴·라이브러리 금지 — 현장 인터넷이 끊겨도 떠야 합니다 (글꼴 파일은 폴더에 넣어 쓰면 됩니다)</li></ul></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card"><h3><span class="pill tip">작업 순서</span></h3><ul>
+        <li>① <code>web/visualizer/index.html?demo=1</code> 을 크롬으로 엽니다. 가짜 데이터로 모든 순서가 자동으로 돕니다.</li>
+        <li>② 한 장면에 머물고 싶으면 주소 끝에 <code>&amp;state=measuring</code> 처럼 붙입니다.</li>
+        <li>③ 실제 흐름으로 보려면 <code>scripts\run_sim.bat</code> 을 실행하고 <code>localhost:8600/visualizer/</code> 를 엽니다. 태블릿 화면(<code>/operator/</code>)에서 순서를 넘기면 따라 바뀝니다.</li></ul></div>
+      <div class="card"><h3>넘겨주기 전 확인</h3><ul>
+        <li>1920×1080 · 3840×2160 · 세로(1080×1920)에서 스크롤 없이 가득 차는가</li>
+        <li>3미터 거리에서 상태 문구와 지표 이름이 읽히는가</li>
+        <li>10분 켜 두어도 움직임이 끊기거나 느려지지 않는가</li>
+        <li>색만으로 구분하지 않는가 (지표마다 이름 표시)</li>
+        <li>오래 고정된 밝은 요소가 없는가 (14일 연속 표시)</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>문의: 화면이 받는 데이터가 더 필요하면 백엔드에 요청 — 메시지에 필드를 추가하는 것은 쉽습니다.</span><span>8</span></div>
+</section>
+
+</body>
+</html>

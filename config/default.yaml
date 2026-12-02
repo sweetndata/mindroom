@@ -1,0 +1,244 @@
+# Luvfume 기본 설정. 현장별 값은 config/local.yaml 에 덮어쓰기 (--config 로 지정)
+
+paths:
+  images_dir: data/images          # 시작 이미지 2,400장 (세계관 6 x 400, 감정 4분면 균등)
+  catalog: data/catalog.csv        # 이미지 메타데이터 (감정/valence/arousal/프롬프트)
+  sessions_dir: data/sessions      # 피험자 세션 로그 (EEG raw, 특징, 선택, 영상)
+  cache_dir: data/cache            # 생성 영상 캐시 (같은 이미지 재사용 시 폴백)
+  outputs_dir: outputs             # CLI 산출물 (녹화/생성 테스트/데모 에셋)
+  # ↑ sessions_dir / cache_dir / outputs_dir 은 쓰기가 잦다. 네트워크 공유에 두면 후처리가
+  #   7 s -> 16.6 s 로 느려진다 (2026-11-26 실측). 현장에서는 local.yaml 로 로컬 디스크를 지정할 것.
+
+# ---------------------------------------------------------------- EEG
+eeg:
+  source: synthetic                # synthetic | brainflow | lsl
+  brainflow:
+    board: MUSE_2_BOARD            # Windows 네이티브 BLE. BLED112 동글이면 MUSE_2_BLED_BOARD
+    serial_number: ""              # 예: "Muse-1A2B" (여러 대일 때)
+    serial_port: ""                # BLED112 사용 시 COM 포트
+  lsl:
+    stream_type: EEG               # muselsl / BlueMuse / Petal Metrics 스트림
+  fs: 256                          # Muse 2 샘플링 레이트
+  channels: [TP9, AF7, AF8, TP10]
+
+  preprocess:
+    notch_hz: 60                   # 한국 전원 60 Hz
+    bandpass: [1.0, 30.0]
+    reject_uv: 150                 # 에폭 피크-피크 기준 아티팩트(눈깜빡임 등) 제거
+
+  protocol:
+    # stimulus = 개정 프로토콜 (가변 기준선 + 단일 자극, docs/02). sniff = 구 프로토콜 (연구/회귀용)
+    mode: stimulus
+    # --- mode: stimulus ---
+    signal_timeout_s: 60.0         # 이 시간 안에 신호가 안 잡히면 연결 실패로 본다
+    baseline_discard_s: 2.0        # 연결 직후 과도 구간 폐기
+    baseline_min_s: 15.0           # 이 시간이 지나기 전에는 '시작' 입력을 막는다 (z 분모 안정화)
+    baseline_max_s: 180.0          # '시작' 대기 상한
+    decide_after_s: 10.0           # 자극 후 감정 확정 시점 (docs/05 #1 - 파일럿으로 확정)
+    # --- mode: sniff (구 프로토콜) ---
+    baseline_s: 20                 # 향 맡기 전 기준선 (개인 정규화용)
+    n_sniffs: 3                    # 시향 횟수 (트라이얼)
+    inter_sniff_s: 8               # 시향 간 간격
+    # 시향 시점 마커: keyboard (운영자/피험자 키 입력) | auto (프로토콜 타이머) | external
+    marker_mode: keyboard
+
+  # 롤링 윈도우 (mode: stimulus). 자극 후 이 윈도우로 지표를 뽑아 누적 평균한다.
+  window:
+    length_s: 2.0                  # 알파 10 Hz 기준 약 20주기 -> 파워 추정 안정권 (1 s 는 불안정)
+    hop_s: 1.0                     # 50% 겹침
+    min_windows: 3                 # 유효 윈도우가 이보다 적으면 low_confidence 로 표시
+
+  epoch:
+    tmin: -0.2                     # 기준선 구간 (s)
+    tmax: 1.2
+    p300_window: [0.25, 0.60]      # 후각 ERP 는 시각보다 늦고 지터가 큼 -> 넓게 잡음
+    p300_channels: [TP9, TP10]     # Muse 2 에는 Pz 가 없음. 측두/전두 채널로 근사
+    band_window: [0.0, 1.2]        # FA 계산 구간 (alpha 는 최소 수 주기 필요 -> 짧으면 불안정)
+
+  features:
+    # FA1 = AF7 (좌 전두), FA2 = AF8 (우 전두). 표준 감정 지표:
+    #   valence = FAA = ln α(AF8) - ln α(AF7)      (Davidson 전두 알파 비대칭)
+    #   arousal = ln β - ln α  (AF7+AF8 평균)       (beta/alpha 각성 지표)
+    fa_left: AF7
+    fa_right: AF8
+    alpha_band: [8.0, 13.0]
+    beta_band: [13.0, 30.0]
+    theta_band: [4.0, 8.0]
+
+# ---------------------------------------------------------------- 감정
+emotion:
+  # 표준 2축 모델 (모두 기준선 대비 z-score)
+  valence_weights: {faa: 1.0}
+  arousal_weights: {beta_alpha: 1.0, p300: 0.0}   # P300 은 기록만 (원하면 가중치 부여)
+  # z 보정: (z - offset) / scale. 시향 자체가 각성을 올려 beta/alpha z 가 양수로 치우칠 수 있음.
+  # z 는 표준오차 방식(features._se_z, ±6 클립). 2026-12-02 합성 데이터로 다시 맞춘 값:
+  #   무작위 (v,a) 200회 - mindroom 측정(skip 1.5 / 4.5 s / 윈도우 2.0·0.5) 부호 복원 V 88% A 86%, 강도>0.9 3%
+  #                        기본 프로토콜(10 s, hop 1.0) 부호 복원 V 90% A 94%, 강도>0.9 35%
+  #   자극 효과 없음(v=a=0) 의 z 평균 ≈ 0 -> offset 0. p300 은 가중치 0 (기록만), 자극 후 중앙값 ≈ 2.
+  # 합성 기준 임시값 -> Muse 파일럿 측정 후 research/01 로 재추정할 것
+  z_offsets: {p300: 2.0, beta_alpha: 0.0}
+  z_scales: {p300: 3.0, beta_alpha: 4.0, faa: 4.0}
+  squash: 1.0                      # tanh(z / squash) -> [-1, 1]
+  neutral_radius: 0.15             # 중심부는 neutral 로 판정
+
+# ---------------------------------------------------------------- 이미지 선택
+selection:
+  k_nearest: 25                    # VA 공간 최근접 후보 수
+  temperature: 0.15                # 낮을수록 가장 가까운 이미지에 집중
+  avoid_recent: 50                 # 최근 사용 이미지 재선정 방지
+
+# ---------------------------------------------------------------- 영상 생성
+video:
+  provider: mock                   # mock | seedance | higgsfield
+  duration_s: 8                    # 2026-11-26 확정. 10 s -> 8 s 로 비용 절감 (재생 8 s x 3 = 24 s)
+  aspect_ratio: "9:16"             # 세로 LED(5:8) 에 가장 가까운 지원 비율 -> 후처리에서 crop
+  resolution: 720p                 # LED 캔버스 640x1024 이므로 720p 로 충분 (docs/03)
+  seed: -1
+  # 순차 측정 최대 122 s (Kling 4.0 flash, docs/04 3차). 여유를 둬도 180 s 면 충분하고,
+  # 이보다 길면 실패 시 폴백 전환이 늦어 현장이 빈다.
+  timeout_s: 180
+  poll_interval_s: 3
+  # 기획안: "시작/엔딩 이미지가 동일하면 개인화가 드러나지 않음" -> 기본 off.
+  # 엔딩 이미지 사용 여부는 미결 (docs/05) -> true 로 되돌리면 매끄러운 루프가 됨
+  loop_seamless_first_last: false
+  prompt_style: >-
+    vivid saturated colors, luminous glowing light, rich deep blacks,
+    high contrast, slow dreamy camera drift, ethereal fragrance atmosphere
+  negative_prompt: "text, watermark, logo, dull, washed out, grey, low saturation"
+
+  # 원격 API 는 **공개 HTTP(S) URL 만** 받는다 (base64 data URI 는 거부됨, 2026-11-26 확인).
+  # 지정하면 그 루트에 catalog.file 상대 경로를 붙인다 (2,400장 운영 방식).
+  # 비우면 Higgsfield SDK 로 그 자리에서 업로드하고 URL 을 cache_dir/uploaded_urls.json 에 캐시한다.
+  image_url_base: ""
+
+  seedance:                          # BytePlus ModelArk (2026-11 문서 기준, docs/04 참고)
+    base_url: https://ark.ap-southeast.bytepluses.com/api/v3
+    model: dreamina-seedance-2-5-260628        # 1080p 지원
+    # model: dreamina-seedance-2-5-flash-261115 # 더 빠름/저렴, 720p 까지 -> 후처리 업스케일
+    api_key_env: ARK_API_KEY
+  higgsfield:
+    base_url: https://api.higgsfield.ai
+    # 운영 대상: Kling 4.0 flash (docs/04 3차 실측, 생성 78~88 s).
+    # 참고: Higgsfield 의 **Seedance 2.5** 에는 "flash" 변형이 없다 (2026-11-26 실제 API 확인).
+    #   Seedance 로 되돌리려면 model: bytedance/seedance-2.5/image-to-video
+    #   필수: image_url(string) / 선택: end_image_url(string), resolution(480p|720p|1080p),
+    #   duration(<=30), generate_audio(bool, 기본 true -> LED 는 무음. provider 가 항상 false 로 보낸다)
+    model: kling-video/v4.0-flash/image-to-video
+    api_key_env: HF_API_KEY_ID
+    api_secret_env: HF_API_KEY_SECRET
+
+# ---------------------------------------------------------------- 후처리
+postprocess:
+  upscale_to: 1080                 # 짧은 변 기준 1080 미만이면 업스케일 (lanczos)
+  repeat: 3                        # 8 s x 3 = 24 s
+  loop_mode: crossfade             # concat | crossfade | pingpong
+  crossfade_s: 0.5
+  fps: 30
+  crf: 14
+  personal_preset: fast            # 개인화 영상 굽기(mindroom) 인코딩 속도. slow 는 약 2.5배 오래 걸린다 (화질 차이는 LED 에서 보이지 않음)
+  personal_crf: 16
+  grade:                           # LED 용 '쨍한' 색감
+    saturation: 1.30
+    vibrance: 0.25
+    contrast: 1.06
+    gamma: 0.97
+    sharpen: 0.4
+
+# ---------------------------------------------------------------- 디스플레이
+display:
+  profile: led_p25
+  profiles:
+    led_p25:                       # 기존 LED: W1610 x H2600 mm, P2.5, 모듈 320x160mm(128x64px)
+      physical_mm: [1610, 2600]
+      pixel_pitch_mm: 2.5
+      module_mm: [320, 160]
+      module_px: [128, 64]
+      # 실제 캔버스 = 모듈 그리드 (5 x 16 = 640 x 1024). 송출카드 매핑과 반드시 대조할 것
+      canvas_px: [640, 1024]
+    lcd_110:
+      physical_mm: [1370, 2440]
+      canvas_px: [2160, 3840]
+    lcd_98:
+      physical_mm: [1224, 2180]
+      canvas_px: [2160, 3840]
+  window:
+    x: 0                           # LED 송출카드가 매핑하는 HDMI 화면상의 좌표
+    y: 0
+    monitor: 1
+  idle_video: ""                   # 대기 화면 영상 (선택)
+  hold_kenburns_zoom: 1.06         # 영상 생성 대기 중 이미지 천천히 확대
+  crossfade_s: 1.0
+
+# ---------------------------------------------------------------- mindroom (현장 운영 서버)
+# 계약: .omc/plans/mindroom-plan.md 3장. 실행 모드별 값은 config/mode_sim.yaml / mode_real.yaml 이 덮어쓴다.
+mindroom:
+  mode: sim                         # sim | real
+  server:
+    host: 0.0.0.0
+    port: 8600
+    access_key: ""                  # 비면 인증 없음. 현장(real)에서는 config/local.yaml 에 지정할 것
+  eeg:
+    connect_timeout_s: 20           # 이 안에 표본이 안 오면 합성 뇌파로 전환
+    stall_timeout_s: 3              # 표본이 이 시간 끊기면 전환
+    fallback_to_sim: true
+    baseline_discard_s: 2.0         # 착용 확인 직후 과도 구간 폐기
+    baseline_min_s: 10.0            # 이 시간 전에는 자극 마커를 찍지 않는다 (버튼은 받아 두고 대기)
+    baseline_use_last_s: 30.0       # 기준선은 자극 직전 최대 이 구간만 사용
+    rest_before_stimulus_s: 0.0     # >0 이면 제품 확정 뒤 '정면을 봐 주세요' 휴지 구간을 두고 그 구간만 기준선으로 쓴다 (파일럿 후 결정)
+    stimulus_skip_s: 1.5            # 향이 코에 닿기까지의 시간 제외
+    measure_s: 3.0                  # 감정 변화 측정 길이
+    window: {length_s: 2.0, hop_s: 0.5, min_windows: 3}   # 자극 후 1.5~4.5 s -> 윈도우 3개
+    analysis_pad_s: 0.5             # 필터 끝단 영향 방지
+    live_rate_hz: 10                # 비주얼라이저 프레임 속도
+    live_window_s: 2.0              # 실시간 지표 계산 구간
+    wear_override_after_s: 20       # 신호가 계속 나쁘면 이 시간 뒤 '그래도 진행' 허용 (-> 시뮬레이션 뇌파)
+    ring_minutes: 20                # 세션당 버퍼 상한
+  media:
+    root: data/mindroom/media       # 아래 경로는 전부 root 기준 상대 경로
+    ad_video: ad.mp4                # 브랜드 광고 (세로, 60 s)
+    intro_video: intro.mp4          # 문이 열리는 인트로 (세로, 45 s)
+    loading_video: loading.mp4      # 영상이 늦을 때 도는 루프
+    idle_video: ""                  # 대기 화면. 비면 검정
+    end_image: ""                   # 종료 화면. 비면 검정
+    fallback_dir: fallback          # fallback/<product_id>/*.mp4 (미리 만든 예비 영상)
+    intro_fade_out_s: 1.5
+    personal: {repeat: 2, fade_in_s: 1.2, fade_out_s: 1.0, black_gap_s: 0.4}   # 서버가 personal.mp4 한 파일로 굽는다
+    max_loading_wait_s: 25          # 인트로가 끝났는데 영상이 없으면 이만큼 기다린 뒤 예비 영상
+    end_hold_s: 8
+  generation:
+    provider: sim                   # sim | higgsfield
+    sim_delay_s: 12                 # "임시 제작 중" 을 흉내내는 시간
+    sim_fail_rate: 0.0              # 폴백 경로 테스트용 (0~1)
+    lock_wait_s: 20                 # 직전 생성이 아직 끝나지 않았으면 이만큼 기다린 뒤 폴백
+    breaker: {failures: 3, cooldown_s: 600}   # 연속 실패 시 이 시간 동안 요청을 보내지 않고 바로 폴백
+  printer:
+    driver: sim                     # sim | windows
+    name: "DP-DS620"                # 윈도우 프린터 이름 (제어판에 보이는 이름 그대로)
+    paper_px: [1240, 1844]          # 4x6 인치 세로 @300dpi
+    dpi: 300
+    auto_print: true
+    font: ""                        # 비면 NotoSansKR-VF.ttf -> malgun.ttf 순으로 탐색
+    wait_s: 45                      # 인쇄 요청 뒤 대기열이 비기를 기다리는 최대 시간 (넘으면 인쇄 실패로 본다)
+  storage:
+    backend: auto                   # auto | files | supabase  (auto = Supabase 설정이 있으면 시도, 안 되면 파일)
+    data_dir: ""                    # 비면 <paths.sessions_dir 의 부모>/mindroom
+    mirror_dir: ""                  # NAS 등. 세션 종료 후 백그라운드 복사 (실패해도 무시)
+    retention_days: 30
+  session:
+    finish_timeout_s: 120           # 마무리 화면에서 이 시간 뒤 자동으로 첫 화면
+    idle_reset_s: 900               # 어느 단계에서든 이 시간 동안 진행이 없으면 자동 취소
+  assets:
+    products: assets/products.yaml
+    prompts: assets/prompts.yaml
+    consent: assets/consent_ko.yaml
+    images_dir: data/mindroom/images       # <product_id>/<quadrant>/*.jpg|png|webp
+  demo:                             # 임시 자산 생성 (mindroom demo-assets)
+    ad_s: 60
+    intro_s: 45
+    loading_s: 6
+    fallback_per_world: 2
+    images_per_cell: 4
+    fps: 12                         # 임시 영상 프레임 속도 (자리표시라 낮아도 됨)
+    video_size: [640, 1024]
+    image_size: [1080, 1920]
+    fallback_s: 8

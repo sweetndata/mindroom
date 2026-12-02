@@ -1,0 +1,12 @@
+# 속도 후보: Kling 4.0 Flash — 8 s $0.75. "flash" 티어. 720p, duration 3-20 s.
+video:
+  provider: higgsfield
+  resolution: 720p
+  duration_s: 8
+  aspect_ratio: "9:16"
+  loop_seamless_first_last: false
+  image_url_base: ""               # sample_shoot.yaml 과 같은 값
+  higgsfield:
+    model: kling-video/v4.0-flash/image-to-video
+postprocess:
+  repeat: 3

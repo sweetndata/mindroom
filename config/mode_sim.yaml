@@ -1,0 +1,12 @@
+# 시뮬레이션 모드: 장비·API 비용 없이 전체 흐름을 돌린다.   mindroom run --mode sim
+eeg:
+  source: synthetic
+mindroom:
+  mode: sim
+  generation:
+    provider: sim
+  printer:
+    driver: sim
+  demo:
+    ad_s: 15                        # 테스트가 지루하지 않게 임시 광고·인트로를 짧게 만든다
+    intro_s: 8

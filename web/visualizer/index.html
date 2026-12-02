@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마음의 방 · 뇌파</title>
+<!-- 공용 토큰(없어도 동작). 이 화면의 색·크기는 style.css 맨 위 변수에서 바꿉니다. -->
+<link rel="stylesheet" href="/shared/tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle" data-phase="waiting">
+
+<!-- 배경: 천천히 떠다니는 빛 (번인 방지용으로 계속 움직임) -->
+<div class="ambient" aria-hidden="true">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+</div>
+
+<main id="stage">
+  <!-- ① 상단: 상태 문구 + 이름·제품 -->
+  <header class="head">
+    <div class="head-main">
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 class="headline" id="headline"><span id="headline-text"></span><span class="headline-result" id="headline-result"></span></h1>
+    </div>
+    <div class="head-side">
+      <div class="count" id="count" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle class="count-track" cx="60" cy="60" r="52"/><circle class="count-arc" id="count-arc" cx="60" cy="60" r="52" pathLength="100" transform="rotate(-90 60 60)"/></svg>
+        <span class="count-num" id="count-num"></span>
+      </div>
+      <div class="pill" id="pill" hidden><i class="pill-dot" id="pill-dot"></i><span id="pill-text"></span></div>
+    </div>
+  </header>
+
+  <!-- ② 실시간 파형 -->
+  <section class="zone wave" id="zone-wave">
+    <div class="zone-title"><i class="live-dot"></i><span id="title-wave"></span></div>
+    <div class="wave-body">
+      <div class="sniff-mark" aria-hidden="true">
+        <i class="ripple"></i><i class="ripple"></i><i class="ripple"></i>
+        <span class="sniff-num" id="sniff-num"></span>
+      </div>
+      <canvas id="wave-canvas"></canvas>
+      <ol class="lanes" id="lanes"></ol>
+    </div>
+  </section>
+
+  <!-- ③ 대역 막대 -->
+  <section class="zone bands" id="zone-bands">
+    <div class="zone-title"><span id="title-bands"></span></div>
+    <div class="bands-grid" id="bands-grid"></div>
+    <div class="bands-axis"><span id="band-slow"></span><i></i><span id="band-fast"></span></div>
+  </section>
+
+  <!-- ④ 6지표 + ⑤ 감정 평면 -->
+  <section class="right">
+    <div class="zone rings-zone">
+      <div class="zone-title"><span id="title-rings"></span><span class="zone-note" id="note-rings"></span></div>
+      <div class="rings" id="rings"></div>
+    </div>
+    <div class="zone plane-zone">
+      <div class="plane" id="plane">
+        <canvas id="plane-canvas"></canvas>
+        <span class="q q-clarity" data-q="clarity"></span>
+        <span class="q q-flutter" data-q="flutter"></span>
+        <span class="q q-calm" data-q="calm"></span>
+        <span class="q q-comfort" data-q="comfort"></span>
+        <span class="axis axis-x" id="axis-x"></span>
+        <span class="axis axis-y" id="axis-y"></span>
+      </div>
+      <div class="plane-read">
+        <div class="zone-title"><span id="title-plane"></span></div>
+        <p class="read-cap" id="read-cap"></p>
+        <p class="read-word" id="read-word"></p>
+        <p class="read-line" id="read-line"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 진행 -->
+  <footer class="prog">
+    <span class="brand" id="brand"></span>
+    <div class="prog-track">
+      <i class="prog-line"></i><i class="prog-fill" id="prog-fill"></i>
+      <ol class="prog-steps" id="prog-steps"></ol>
+    </div>
+    <span class="prog-count" id="prog-count"></span>
+  </footer>
+</main>
+
+<!-- 공개 연출: ready 진입 시 분면 색이 화면을 덮었다가 가라앉음 -->
+<div class="reveal" id="reveal" aria-live="polite">
+  <div class="reveal-wash"></div>
+  <div class="reveal-ripples" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="reveal-inner">
+    <p class="reveal-eyebrow" id="reveal-eyebrow"></p>
+    <p class="reveal-label" id="reveal-label"></p>
+    <p class="reveal-line" id="reveal-line"></p>
+  </div>
+</div>
+
+<i class="origin-dot" id="origin-dot" aria-hidden="true"></i>
+
+<script src="/shared/api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

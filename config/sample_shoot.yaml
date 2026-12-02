@@ -1,0 +1,21 @@
+# 샘플 5컷 촬영 전용 설정 (docs/08_sample_shoot.md).
+# local.yaml 은 자동 로드되어 운영/테스트에 영향을 주므로, 이 파일은 --config 로 명시해서만 쓴다.
+#   luvfume generate <이미지> --config config/sample_shoot.yaml --prompt "..."
+
+video:
+  provider: higgsfield
+  resolution: 720p                 # 실제 운영 조건과 동일하게. 1080p 로 뽑지 말 것
+  duration_s: 8
+  aspect_ratio: "9:16"
+  loop_seamless_first_last: false  # 엔딩 이미지 미결 -> 샘플은 엔딩 없이
+
+  # Higgsfield 는 공개 이미지 URL 이 필수다 (로컬 경로 불가).
+  # 시작 이미지 5장을 올린 CDN/S3 루트 URL 을 넣을 것.
+  image_url_base: ""
+
+  higgsfield:
+    # 2026-11-26 실제 API 로 확인한 경로. "flash" 변형은 Higgsfield 에 없다 (model_not_found).
+    model: bytedance/seedance-2.5/image-to-video
+
+postprocess:
+  repeat: 3                        # 8 s x 3 = 24 s (현장 재생과 동일)

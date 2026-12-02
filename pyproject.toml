@@ -1,0 +1,61 @@
+[project]
+name = "mindroom"
+version = "0.1.0"
+description = "mindroom: Luvfume popup operations server (scent -> EEG -> emotion -> AI video -> LED) + luvfume core"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "pillow>=10.0",
+    "imageio-ffmpeg>=0.5",   # bundles an ffmpeg binary -> no system install needed
+    "fastapi>=0.110",        # mindroom 운영 서버
+    "uvicorn[standard]>=0.29",
+]
+
+[project.optional-dependencies]
+higgsfield = [
+    "higgsfield-client>=0.2",   # 공식 SDK. image_url_base 없이 로컬 이미지를 올릴 때 필요
+]
+muse = [
+    "brainflow>=5.12",       # Muse 2 native BLE on Windows (BoardIds.MUSE_2_BOARD)
+    "pylsl>=1.16",           # alternative: muselsl / BlueMuse / Petal Metrics LSL stream
+]
+display = [
+    "pygame>=2.5",
+]
+research = [
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+    "mne>=1.6",
+    "ipykernel>=6.29",
+]
+print = [
+    "pywin32>=306",          # DNP 등 윈도우 프린터 인쇄 (mindroom.printing)
+]
+dev = [
+    "pytest>=8.0",
+    "psutil>=5.9",           # 연속 세션 시험의 메모리 증가 확인
+]
+
+[project.scripts]
+luvfume = "luvfume.cli:main"
+mindroom = "mindroom.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/luvfume", "src/mindroom"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# 네트워크 공유 드라이브에서 pytest 캐시 폴더 생성/삭제 권한 문제 -> 캐시 비활성화
+addopts = "-p no:cacheprovider"
+norecursedirs = [".venv", "data", "outputs", "pytest-cache-files-*"]
+markers = ["slow: 오래 걸리는 연속 세션 시험 (기본 실행에 포함)"]

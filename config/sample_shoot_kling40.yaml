@@ -1,0 +1,13 @@
+# 모델 결정컷: Kling 4.0 — 8 s $1.01. 720p 네이티브, 엔딩 이미지 지원 확인
+# sample_shoot.yaml(Seedance 2.5) 과 모델만 다르다. 나머지 조건은 동일하게 두어야 비교가 성립한다.
+video:
+  provider: higgsfield
+  resolution: 720p
+  duration_s: 8
+  aspect_ratio: "9:16"
+  loop_seamless_first_last: false
+  image_url_base: ""               # sample_shoot.yaml 과 같은 값
+  higgsfield:
+    model: kling-video/v4.0/image-to-video
+postprocess:
+  repeat: 3

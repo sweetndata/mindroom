@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>마음의 방 · 운영</title>
+  <link rel="stylesheet" href="../shared/tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-view="boot">
+
+  <!-- 손님에게 보이면 안 되는 정보는 .op-only (동의서 단계에서 숨김) -->
+  <div id="warn-strip" class="warn-strip" role="alert" hidden>
+    <span class="warn-strip__icon" aria-hidden="true">!</span>
+    <span class="warn-strip__text">대체 신호 사용 중 — 머리띠 연결 확인</span>
+    <span id="warn-reason" class="warn-strip__reason"></span>
+  </div>
+  <div id="conn-banner" class="conn-banner" role="status" hidden>서버와 연결이 끊겼습니다. 다시 연결하는 중…</div>
+
+  <header class="topbar">
+    <div class="topbar__row">
+      <ol id="steps" class="steps" aria-label="진행 단계"></ol>
+      <button id="btn-cancel" class="btn btn--quiet op-only" type="button" hidden>처음으로</button>
+    </div>
+    <ul id="badges" class="badges op-only" aria-label="장비 상태"></ul>
+  </header>
+
+  <main class="stage">
+
+    <!-- 0. 불러오는 중 -->
+    <section class="view" data-view="boot">
+      <h1 class="instruction">불러오는 중…</h1>
+    </section>
+
+    <!-- 0. 시작 화면 -->
+    <section class="view" data-view="idle">
+      <p class="kicker">대기 중</p>
+      <h1 class="instruction">새 손님이 오면 시작해 주세요</h1>
+      <p class="sub">장비 상태가 모두 정상인지 확인한 뒤 눌러 주세요.</p>
+      <ul id="idle-devices" class="device-grid"></ul>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" data-act="start">새 손님 시작</button>
+      </div>
+    </section>
+
+    <!-- 1. 착용 -->
+    <section class="view" data-view="wearing">
+      <p class="kicker">1 / 7 · 착용</p>
+      <h1 class="instruction">머리띠를 씌워 주세요</h1>
+      <p class="sub" id="wear-sub">네 곳이 모두 초록색이 되면 확인을 눌러 주세요.</p>
+      <ul id="electrodes" class="electrodes" aria-label="전극 신호"></ul>
+      <p id="wear-hint" class="hint" role="status"></p>
+      <div class="actions">
+        <button id="btn-wear-override" class="btn btn--secondary" type="button" data-act="wear-override" hidden>그래도 진행</button>
+        <button id="btn-wear" class="btn btn--primary" type="button" data-act="wear-confirm" disabled>착용 확인</button>
+      </div>
+    </section>
+
+    <!-- 2. 동의서 (손님에게 태블릿을 넘기는 단계) -->
+    <section class="view" data-view="consent">
+      <div class="consent-head">
+        <h1 id="consent-title" class="instruction instruction--sm">동의서</h1>
+        <span id="consent-draft" class="badge-draft" hidden>초안</span>
+      </div>
+      <div class="consent-grid">
+        <div class="consent-col">
+          <div id="consent-body" class="consent-body" tabindex="0" aria-label="동의서 본문"></div>
+          <ul id="consent-items" class="check-list"></ul>
+        </div>
+        <div class="consent-col">
+          <p class="field-label" id="sig-label">아래 칸에 손가락으로 서명해 주세요</p>
+          <div class="sig-wrap">
+            <canvas id="sig" aria-labelledby="sig-label"></canvas>
+            <span id="sig-placeholder" class="sig-placeholder">여기에 서명</span>
+          </div>
+          <button id="btn-sig-clear" class="btn btn--secondary btn--sm" type="button">다시 쓰기</button>
+        </div>
+      </div>
+      <p id="consent-hint" class="hint" role="status"></p>
+      <div class="actions">
+        <button id="btn-consent" class="btn btn--primary" type="button" data-act="consent" disabled>동의하고 다음</button>
+      </div>
+    </section>
+
+    <!-- 3. 이름 -->
+    <section class="view" data-view="name">
+      <p class="kicker">3 / 7 · 이름</p>
+      <h1 class="instruction">이름을 알려 주세요</h1>
+      <p class="sub">출력 카드에 적힙니다. 별명도 괜찮아요. (1~20자)</p>
+      <label class="name-field">
+        <span class="visually-hidden">이름</span>
+        <input id="name-input" type="text" maxlength="20" autocomplete="off" autocapitalize="off"
+               autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="이름">
+      </label>
+      <div class="actions">
+        <button id="btn-name" class="btn btn--primary" type="button" data-act="name" disabled>다음</button>
+      </div>
+    </section>
+
+    <!-- 4. 제품 선택 + 측정 -->
+    <section class="view" data-view="product">
+      <div id="product-choose">
+        <p class="kicker">4 / 7 · 향 선택</p>
+        <h1 id="product-title" class="instruction">향을 골라 주세요</h1>
+        <p class="sub">고르면 바로 향을 맡게 됩니다. 손님 앞에 향을 준비해 주세요.</p>
+        <ul id="product-grid" class="product-grid"></ul>
+      </div>
+      <div id="product-measure" class="measure">
+        <p id="measure-product" class="product-chip"></p>
+        <h1 id="measure-title" class="instruction"></h1>
+        <p id="measure-sub" class="sub"></p>
+        <div id="ring" class="ring" role="timer" aria-live="off">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring__track" cx="100" cy="100" r="88"></circle>
+            <circle id="ring-arc" class="ring__arc" cx="100" cy="100" r="88"></circle>
+          </svg>
+          <span id="ring-num" class="ring__num">0</span>
+        </div>
+        <div id="spinner" class="spinner" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- 5. 재생 준비 -->
+    <section class="view" data-view="ready">
+      <p class="kicker">5 / 7 · 재생 준비</p>
+      <h1 class="instruction">준비됐어요. 재생을 눌러 주세요</h1>
+      <div class="ready-grid">
+        <div id="emotion-card" class="emotion-card">
+          <p class="emotion-card__label">분석된 감정</p>
+          <p id="emotion-name" class="emotion-card__name">-</p>
+          <p id="emotion-note" class="emotion-card__note"></p>
+        </div>
+        <div class="gen-card">
+          <p class="emotion-card__label">개인화 영상</p>
+          <p id="gen-status" class="gen-card__status">-</p>
+          <div id="gen-bar" class="indeterminate" aria-hidden="true"><i></i></div>
+          <p id="gen-note" class="gen-card__note"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary btn--huge" type="button" data-act="play">영상 재생</button>
+      </div>
+    </section>
+
+    <!-- 6. 진행 중 -->
+    <section class="view" data-view="playing">
+      <p class="kicker">6 / 7 · 재생 중</p>
+      <h1 id="playing-title" class="instruction">영상이 재생되고 있어요</h1>
+      <ol id="play-items" class="play-items"></ol>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="play-progress">
+        <div id="play-bar" class="progress__bar"></div>
+      </div>
+      <p id="play-remaining" class="sub"></p>
+      <ul id="play-status" class="status-row"></ul>
+    </section>
+
+    <!-- 7. 마무리 -->
+    <section class="view" data-view="finishing">
+      <p class="kicker">7 / 7 · 마무리</p>
+      <h1 class="instruction">출력 카드를 전달해 주세요</h1>
+      <div class="finish-grid">
+        <div class="finish-main">
+          <ul class="checklist" id="finish-checklist">
+            <li><label><input type="checkbox"><span>출력 카드를 손님께 전달했어요</span></label></li>
+            <li><label><input type="checkbox"><span>머리띠를 받아 소독했어요</span></label></li>
+          </ul>
+          <p id="print-status" class="print-status"></p>
+          <p id="finish-remaining" class="sub"></p>
+        </div>
+        <figure id="card-figure" class="card-figure" hidden>
+          <img id="card-img" alt="출력 카드 미리보기">
+        </figure>
+      </div>
+      <div class="actions">
+        <button id="btn-reprint" class="btn btn--secondary" type="button" data-act="reprint">다시 인쇄</button>
+        <button class="btn btn--primary" type="button" data-act="finish">완료</button>
+      </div>
+    </section>
+
+    <p id="warnings" class="warnings op-only" hidden></p>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+
+  <!-- 확인 창들 -->
+  <dialog id="dlg-cancel" class="dlg">
+    <form method="dialog">
+      <h2>처음으로 돌아갈까요?</h2>
+      <p>지금 손님의 진행이 중단됩니다.</p>
+      <div class="dlg__actions">
+        <button class="btn btn--secondary" value="no">계속 진행</button>
+        <button class="btn btn--danger" value="yes">처음으로</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dlg-product" class="dlg">
+    <form method="dialog">
+      <h2 id="dlg-product-title">이 향으로 시작할까요?</h2>
+      <p>누르면 바로 측정이 시작됩니다. 손님이 향을 맡을 준비가 됐는지 확인해 주세요.</p>
+      <div class="dlg__actions">
+        <button class="btn btn--secondary" value="no">다시 고르기</button>
+        <button class="btn btn--primary" value="yes">시작</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dlg-key" class="dlg">
+    <form method="dialog">
+      <h2>접근 키가 필요해요</h2>
+      <p>운영 담당자에게 받은 키를 입력해 주세요.</p>
+      <input id="key-input" type="password" autocomplete="off" aria-label="접근 키">
+      <div class="dlg__actions">
+        <button class="btn btn--secondary" value="no">취소</button>
+        <button class="btn btn--primary" value="yes">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="demo-bar" class="demo-bar" hidden>
+    <button type="button" id="demo-prev" aria-label="이전 샘플">&#9664;</button>
+    <span id="demo-label">DEMO</span>
+    <button type="button" id="demo-next" aria-label="다음 샘플">&#9654;</button>
+  </div>
+
+  <script src="../shared/api.js"></script>
+  <script src="demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

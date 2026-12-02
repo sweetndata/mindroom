@@ -1,0 +1,16 @@
+/* mindroom 공용 디자인 토큰. 변수 이름은 계약(7.4)으로 고정 — 값만 바꾸세요.
+ * 밝은 테마 기본. 어두운 화면(비주얼라이저·LED)은 자기 CSS 에서 덮어씁니다. */
+:root {
+  --mr-bg: #fbf6f8;        /* 페이지 바탕 */
+  --mr-surface: #ffffff;   /* 카드·패널 */
+  --mr-ink: #2a1730;       /* 본문 글자 */
+  --mr-muted: #66566b;     /* 보조 글자 (바탕 위 대비 5:1 이상) */
+  --mr-line: #e5d8e1;      /* 테두리 */
+  --mr-accent: #6a2a6c;    /* 주 색: 플럼 */
+  --mr-accent-2: #d63f6c;  /* 보조 강조: 로즈 */
+  --mr-ok: #1b7a4b;
+  --mr-warn: #a85400;
+  --mr-bad: #c0213a;
+  --mr-radius: 16px;
+  --mr-font: "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+}

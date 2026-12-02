@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.local
+.env.*.local
+config/local.yaml
+
+# 대용량/개인정보 데이터는 저장소에 넣지 않는다
+data/images/*
+!data/images/.gitkeep
+data/sessions/*
+!data/sessions/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+outputs/
+pytest-cache-files-*/
+
+# mindroom: 자산·개인정보·내부 자료는 올리지 않는다
+data/mindroom/
+data/refs/
+data/catalog.csv
+client_reference/
+.omc/
+.claude/
+*.npz
+Thumbs.db

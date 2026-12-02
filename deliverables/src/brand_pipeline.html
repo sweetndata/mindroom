@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마음의 방 — 향기가 영상이 되기까지</title>
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  :root {
+    --bg: #FBF7F4; --ink: #2B2230; --muted: #6E6474; --line: #E8DDD6;
+    --rose: #E2507A; --plum: #6B3FA0; --peach: #FFB199; --mint: #58BFAE; --gold: #E9A93B;
+    --dark: #1B1422; --skin: #F6D2B8; --paper: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ddd; }
+  body { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 297mm; height: 210mm; background: var(--bg); position: relative; overflow: hidden; page-break-after: always; break-after: page; padding: 13mm 16mm 17mm; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .page { margin: 8mm auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.18); } }
+  .kicker { font-size: 10.5pt; font-weight: 700; color: var(--rose); letter-spacing: .08em; }
+  h1 { font-size: 27pt; line-height: 1.25; margin: 2mm 0 0; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; }
+  .lead { font-size: 13pt; color: var(--muted); margin: 3mm 0 0; line-height: 1.55; max-width: 215mm; text-wrap: balance; word-break: keep-all; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #A99CA6; }
+  .stage { flex: 1; min-height: 0; margin-top: 5mm; display: flex; gap: 8mm; align-items: stretch; }
+  .stage > svg { flex: 1; min-width: 0; height: 100%; }
+  .col { display: flex; flex-direction: column; gap: 4mm; }
+  .card { background: var(--paper); border: 0.35mm solid var(--line); border-radius: 5mm; padding: 5mm 6mm; }
+  .card h3 { margin: 0 0 1.5mm; font-size: 13pt; font-weight: 800; }
+  .card p { margin: 0; font-size: 10.5pt; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .num { display: inline-flex; width: 9mm; height: 9mm; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 12pt; align-items: center; justify-content: center; margin-right: 2.5mm; flex: none; }
+  .time { display: inline-block; font-size: 10pt; font-weight: 700; color: var(--plum); background: #EFE7F8; border-radius: 99px; padding: 1mm 3.5mm; margin-left: 3mm; vertical-align: middle; }
+  .t { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  svg text { font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  .cover { background: var(--dark); color: #fff; justify-content: center; padding-left: 22mm; }
+  .cover h1 { font-size: 44pt; color: #fff; }
+  .cover .lead { color: #CDBFD6; font-size: 15pt; }
+  .cover .kicker { color: var(--peach); font-size: 12pt; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin: auto 0; }
+  .grid3 .card { display: flex; flex-direction: column; padding: 4mm 6mm 6mm; }
+  .grid3 svg { width: 100%; height: auto; display: block; margin-bottom: 2mm; }
+  .grid3 .card h3 { font-size: 15pt; }
+  .grid3 .card p { font-size: 11.5pt; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 4mm; flex: 1; margin-top: 5mm; min-height: 0; }
+  .grid4 .card { display: flex; flex-direction: column; padding: 3mm 4.5mm 3.5mm; min-height: 0; }
+  .grid4 .card h3 { font-size: 12pt; margin-bottom: 1mm; }
+  .grid4 .card p { font-size: 9.5pt; line-height: 1.45; }
+  .grid4 svg { width: 100%; flex: 1; min-height: 0; }
+  .tag { display: inline-block; align-self: flex-start; font-size: 8.5pt; font-weight: 700; border-radius: 99px; padding: .6mm 2.6mm; margin-bottom: 1.5mm; }
+  .tag.need { background: #FDE5EC; color: #C22F5B; }
+  .tag.ok { background: #DDF4EF; color: #1F8D7B; }
+</style>
+</head>
+<body>
+
+<!-- ─────────────── 그림 부품 (모든 페이지에서 재사용) ─────────────── -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- 앉아 있는 손님 (머리띠 착용) 120×170 -->
+    <symbol id="guest" viewBox="0 0 120 170">
+      <ellipse cx="60" cy="164" rx="40" ry="5" fill="#000" opacity=".08"/>
+      <rect x="22" y="118" width="76" height="12" rx="6" fill="#CDBFD6"/>
+      <rect x="30" y="128" width="8" height="34" rx="4" fill="#B9A9C4"/><rect x="82" y="128" width="8" height="34" rx="4" fill="#B9A9C4"/>
+      <path d="M32 122 Q30 84 44 76 H76 Q90 84 88 122 Z" fill="#E2507A"/>
+      <path d="M40 120 h40 v10 q0 6 -6 6 h-28 q-6 0 -6 -6 z" fill="#3A2E45"/>
+      <rect x="44" y="130" width="12" height="32" rx="6" fill="#3A2E45"/><rect x="64" y="130" width="12" height="32" rx="6" fill="#3A2E45"/>
+      <rect x="53" y="64" width="14" height="16" rx="6" fill="#F6D2B8"/>
+      <circle cx="60" cy="46" r="24" fill="#F6D2B8"/>
+      <path d="M36 44 Q36 20 60 20 Q84 20 84 44 Q78 30 60 30 Q42 30 36 44 Z" fill="#2B2230"/>
+      <path d="M35 42 Q60 30 85 42" fill="none" stroke="#1B1422" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="36" cy="44" r="4" fill="#58BFAE"/><circle cx="84" cy="44" r="4" fill="#58BFAE"/>
+      <circle cx="52" cy="50" r="2.2" fill="#2B2230"/><circle cx="68" cy="50" r="2.2" fill="#2B2230"/>
+      <path d="M53 59 Q60 64 67 59" fill="none" stroke="#2B2230" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <!-- 서 있는 직원 (태블릿) 90×180 -->
+    <symbol id="staff" viewBox="0 0 90 180">
+      <ellipse cx="45" cy="174" rx="28" ry="4.5" fill="#000" opacity=".08"/>
+      <rect x="31" y="112" width="12" height="60" rx="6" fill="#2B2230"/><rect x="47" y="112" width="12" height="60" rx="6" fill="#2B2230"/>
+      <path d="M22 122 Q20 76 34 68 H56 Q70 76 68 122 Z" fill="#6B3FA0"/>
+      <rect x="39" y="56" width="12" height="16" rx="5" fill="#F6D2B8"/>
+      <circle cx="45" cy="40" r="21" fill="#F6D2B8"/>
+      <path d="M24 40 Q22 16 45 16 Q68 16 66 40 Q60 26 45 27 Q30 26 24 40 Z" fill="#5A3B2A"/>
+      <circle cx="38" cy="43" r="2" fill="#2B2230"/><circle cx="52" cy="43" r="2" fill="#2B2230"/>
+      <path d="M39 51 Q45 55 51 51" fill="none" stroke="#2B2230" stroke-width="2" stroke-linecap="round"/>
+      <rect x="50" y="86" width="34" height="24" rx="4" fill="#2B2230"/><rect x="53" y="89" width="28" height="18" rx="2" fill="#BFE9E1"/>
+      <path d="M62 80 Q72 92 66 100" fill="none" stroke="#6B3FA0" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="66" cy="100" r="5" fill="#F6D2B8"/>
+    </symbol>
+    <!-- 향수병 60×90 -->
+    <symbol id="bottle" viewBox="0 0 60 90">
+      <rect x="22" y="4" width="16" height="14" rx="3" fill="#2B2230"/>
+      <rect x="25" y="18" width="10" height="8" fill="#E9A93B"/>
+      <rect x="8" y="26" width="44" height="58" rx="9" fill="currentColor" opacity=".9"/>
+      <rect x="14" y="44" width="32" height="20" rx="3" fill="#fff" opacity=".85"/>
+      <rect x="13" y="31" width="6" height="46" rx="3" fill="#fff" opacity=".35"/>
+    </symbol>
+    <!-- 뇌 반응 화면 (가로 모니터) 200×140 -->
+    <symbol id="monitor" viewBox="0 0 200 140">
+      <rect x="92" y="112" width="16" height="18" fill="#B9A9C4"/><rect x="62" y="128" width="76" height="7" rx="3.5" fill="#B9A9C4"/>
+      <rect x="4" y="4" width="192" height="110" rx="8" fill="#1B1422"/>
+      <rect x="11" y="11" width="178" height="96" rx="4" fill="#241A30"/>
+      <path d="M18 44 q6 -16 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="#58BFAE" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M18 64 q8 -12 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#E2507A" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="none" stroke-width="5" stroke-linecap="round">
+        <circle cx="140" cy="42" r="12" stroke="#3A2E45"/><path d="M140 30 a12 12 0 0 1 12 12" stroke="#FFB199"/>
+        <circle cx="170" cy="42" r="12" stroke="#3A2E45"/><path d="M170 30 a12 12 0 1 1 -12 12" stroke="#58BFAE"/>
+        <circle cx="140" cy="76" r="12" stroke="#3A2E45"/><path d="M140 64 a12 12 0 1 1 -8.5 20.5" stroke="#E2507A"/>
+        <circle cx="170" cy="76" r="12" stroke="#3A2E45"/><path d="M170 64 a12 12 0 0 1 8.5 20.5" stroke="#E9A93B"/>
+      </g>
+      <rect x="18" y="82" width="10" height="16" rx="2" fill="#6B3FA0"/><rect x="32" y="74" width="10" height="24" rx="2" fill="#6B3FA0"/><rect x="46" y="86" width="10" height="12" rx="2" fill="#6B3FA0"/><rect x="60" y="78" width="10" height="20" rx="2" fill="#6B3FA0"/>
+    </symbol>
+    <!-- 큰 세로 화면(LED 벽) 130×208, 화면 영역 x10..120 y10..186 -->
+    <symbol id="ledframe" viewBox="0 0 130 208">
+      <rect x="4" y="4" width="122" height="190" rx="6" fill="#1B1422"/>
+      <rect x="30" y="194" width="70" height="8" rx="3" fill="#B9A9C4"/>
+    </symbol>
+    <!-- 프린터 120×90 -->
+    <symbol id="printer" viewBox="0 0 120 90">
+      <rect x="10" y="26" width="100" height="52" rx="8" fill="#3A2E45"/>
+      <rect x="22" y="62" width="76" height="8" rx="4" fill="#1B1422"/>
+      <circle cx="96" cy="40" r="4" fill="#58BFAE"/>
+      <rect x="20" y="36" width="40" height="6" rx="3" fill="#6E6474"/>
+    </symbol>
+    <!-- 출력 카드 70×104 -->
+    <symbol id="pcard" viewBox="0 0 70 104">
+      <rect x="2" y="2" width="66" height="100" rx="5" fill="#fff" stroke="#E8DDD6" stroke-width="1.5"/>
+      <rect x="9" y="10" width="52" height="34" rx="3" fill="#F4E6F0"/>
+      <circle cx="35" cy="27" r="11" fill="none" stroke="#E2507A" stroke-width="3"/><circle cx="40" cy="22" r="3.5" fill="#6B3FA0"/>
+      <rect x="9" y="52" width="38" height="5" rx="2.5" fill="#2B2230"/>
+      <rect x="9" y="62" width="52" height="3.5" rx="1.75" fill="#CDBFD6"/><rect x="9" y="70" width="46" height="3.5" rx="1.75" fill="#CDBFD6"/><rect x="9" y="78" width="50" height="3.5" rx="1.75" fill="#CDBFD6"/>
+      <rect x="9" y="90" width="24" height="3.5" rx="1.75" fill="#E9A93B"/>
+    </symbol>
+    <!-- 태블릿 110×80 -->
+    <symbol id="tablet" viewBox="0 0 110 80">
+      <rect x="3" y="3" width="104" height="74" rx="8" fill="#2B2230"/>
+      <rect x="10" y="10" width="90" height="60" rx="3" fill="#fff"/>
+    </symbol>
+    <!-- 영상 만드는 구름 140×100 -->
+    <symbol id="cloud" viewBox="0 0 140 100">
+      <path d="M36 82 Q10 82 12 58 Q14 40 34 40 Q38 16 66 18 Q90 18 96 40 Q126 38 128 62 Q128 82 104 82 Z" fill="#EFE7F8" stroke="#6B3FA0" stroke-width="2.5"/>
+      <rect x="48" y="44" width="44" height="28" rx="4" fill="#6B3FA0"/><path d="M65 51 l12 7 l-12 7 z" fill="#fff"/>
+    </symbol>
+    <!-- 반짝임 -->
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="currentColor"/></symbol>
+    <!-- 체크 / 느낌표 -->
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#58BFAE"/><path d="M6.5 12.5 l3.8 3.8 l7.2 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E9A93B"/><rect x="10.7" y="5.5" width="2.6" height="8.5" rx="1.3" fill="#fff"/><circle cx="12" cy="17.3" r="1.6" fill="#fff"/></symbol>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2B2230"/></marker>
+    <marker id="arrp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B3FA0"/></marker>
+    <linearGradient id="gSwamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B1D5E"/><stop offset=".6" stop-color="#7A3B8F"/><stop offset="1" stop-color="#F08A8A"/></linearGradient>
+    <linearGradient id="gPeach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9C7"/><stop offset="1" stop-color="#FF8FA8"/></linearGradient>
+    <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A0B1E"/><stop offset="1" stop-color="#D2264F"/></linearGradient>
+    <linearGradient id="gForest" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDE8F2"/><stop offset="1" stop-color="#4FB286"/></linearGradient>
+    <linearGradient id="gAd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3D3"/><stop offset="1" stop-color="#E7B9A6"/></linearGradient>
+  </defs>
+</svg>
+
+<!-- ═══════════════ 1. 표지 ═══════════════ -->
+<section class="page cover">
+  <svg viewBox="100 0 300 300" style="position:absolute; right:-6mm; top:0; height:100%; opacity:.95" aria-hidden="true">
+    <rect x="150" y="34" width="150" height="232" rx="10" fill="url(#gSwamp)"/>
+    <circle cx="250" cy="96" r="26" fill="#FFD9C7" opacity=".85"/>
+    <path d="M150 200 q40 -40 76 -8 t74 -14 v88 h-150 z" fill="#2A1242" opacity=".7"/>
+    <path d="M104 250 q5 -22 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#58BFAE" stroke-width="4" stroke-linecap="round"/>
+    <path d="M104 272 q7 -18 14 0 t14 0 t14 0" fill="none" stroke="#E2507A" stroke-width="4" stroke-linecap="round"/>
+    <use href="#spark" x="318" y="46" width="26" height="26" color="#FFB199"/><use href="#spark" x="318" y="230" width="14" height="14" color="#58BFAE"/>
+  </svg>
+  <div class="kicker">LUVFUME POP-UP · 마음의 방</div>
+  <h1>향기가<br>나만의 영상이<br>되기까지</h1>
+  <p class="lead" style="max-width:100mm">손님 한 분이 들어와서 나가실 때까지<br>약 3분 30초 동안 일어나는 일을<br>그림으로 정리했습니다.</p>
+  <div class="foot" style="color:#7C6C88"><span>브랜드 팝업 담당자용 안내서</span><span>2026. 12.</span></div>
+</section>
+
+<!-- ═══════════════ 2. 한눈에 보기 ═══════════════ -->
+<section class="page">
+  <div class="kicker">한눈에 보기</div>
+  <h1>손님이 겪는 다섯 장면</h1>
+  <p class="lead">머리띠를 쓰고, 향을 맡고, 영상을 보고, 카드를 받아 갑니다. 그게 전부입니다.</p>
+  <div class="stage">
+    <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet">
+      <path d="M100 150 H900" stroke="#E8DDD6" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>
+      <g text-anchor="middle">
+        <!-- 1 -->
+        <circle cx="100" cy="150" r="78" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <use href="#guest" x="52" y="78" width="96" height="136"/>
+        <text x="100" y="268" font-size="24" font-weight="800">머리띠 쓰기</text>
+        <text x="100" y="298" font-size="17" fill="#6E6474">동의 서명 · 이름</text>
+        <text x="100" y="336" font-size="17" font-weight="700" fill="#6B3FA0">약 1분</text>
+        <!-- 2 -->
+        <circle cx="300" cy="150" r="78" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <use href="#bottle" x="262" y="92" width="76" height="114" color="#E2507A"/>
+        <path d="M330 100 q14 -12 6 -28 M344 110 q18 -10 14 -30" fill="none" stroke="#FFB199" stroke-width="4" stroke-linecap="round"/>
+        <text x="300" y="268" font-size="24" font-weight="800">향 맡기</text>
+        <text x="300" y="298" font-size="17" fill="#6E6474">고른 향을 한 번</text>
+        <text x="300" y="336" font-size="17" font-weight="700" fill="#6B3FA0">5초</text>
+        <!-- 3 -->
+        <circle cx="500" cy="150" r="78" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <rect x="462" y="92" width="76" height="116" rx="6" fill="url(#gAd)"/><use href="#bottle" x="482" y="118" width="36" height="54" color="#B4583E"/>
+        <text x="500" y="268" font-size="24" font-weight="800">브랜드 영상</text>
+        <text x="500" y="298" font-size="17" fill="#6E6474">광고 → 문이 열리는 영상</text>
+        <text x="500" y="336" font-size="17" font-weight="700" fill="#6B3FA0">1분 45초</text>
+        <!-- 4 -->
+        <circle cx="700" cy="150" r="78" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <rect x="662" y="92" width="76" height="116" rx="6" fill="url(#gSwamp)"/><circle cx="712" cy="122" r="12" fill="#FFD9C7" opacity=".9"/><path d="M662 176 q20 -18 38 -4 t38 -8 v44 h-76 z" fill="#2A1242" opacity=".7"/>
+        <use href="#spark" x="742" y="80" width="22" height="22" color="#E9A93B"/>
+        <text x="700" y="268" font-size="24" font-weight="800">나만의 영상</text>
+        <text x="700" y="298" font-size="17" fill="#6E6474">그 자리에서 만든 영상</text>
+        <text x="700" y="336" font-size="17" font-weight="700" fill="#6B3FA0">약 17초</text>
+        <!-- 5 -->
+        <circle cx="900" cy="150" r="78" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <use href="#pcard" x="862" y="94" width="76" height="113"/>
+        <text x="900" y="268" font-size="24" font-weight="800">카드 받기</text>
+        <text x="900" y="298" font-size="17" fill="#6E6474">이름 · 날짜 · 향의 감정</text>
+        <text x="900" y="336" font-size="17" font-weight="700" fill="#6B3FA0">바로 출력</text>
+      </g>
+      <g stroke="#2B2230" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M184 150 H212" marker-end="url(#arr)"/><path d="M384 150 H412" marker-end="url(#arr)"/><path d="M584 150 H612" marker-end="url(#arr)"/><path d="M784 150 H812" marker-end="url(#arr)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>마음의 방 — 향기가 나만의 영상이 되기까지</span><span>2</span></div>
+</section>
+
+<!-- ═══════════════ 3. 공간 구성 ═══════════════ -->
+<section class="page">
+  <div class="kicker">공간</div>
+  <h1>현장에는 이렇게 놓입니다</h1>
+  <p class="lead">손님은 한 번에 한 분. 직원 한 명이 태블릿 하나로 모든 순서를 진행합니다.</p>
+  <div class="stage">
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet">
+      <rect x="20" y="330" width="960" height="10" rx="5" fill="#E8DDD6"/>
+      <!-- LED -->
+      <use href="#ledframe" x="60" y="20" width="200" height="320"/>
+      <rect x="76" y="36" width="168" height="268" rx="3" fill="url(#gSwamp)"/><circle cx="188" cy="104" r="26" fill="#FFD9C7" opacity=".9"/>
+      <path d="M76 226 q44 -40 84 -10 t84 -18 v106 h-168 z" fill="#2A1242" opacity=".7"/>
+      <g class="t"><rect x="66" y="352" width="188" height="38" rx="19" fill="#2B2230"/><text x="160" y="377" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">① 큰 세로 화면</text></g>
+      <!-- 55인치 -->
+      <use href="#monitor" x="330" y="64" width="260" height="182"/>
+      <g class="t"><rect x="352" y="352" width="216" height="38" rx="19" fill="#2B2230"/><text x="460" y="377" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">② 뇌 반응 화면</text></g>
+      <!-- 손님 -->
+      <use href="#guest" x="606" y="142" width="140" height="198"/>
+      <path d="M612 200 Q560 170 548 150" fill="none" stroke="#58BFAE" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+      <g class="t"><rect x="612" y="352" width="128" height="38" rx="19" fill="#E2507A"/><text x="676" y="377" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">손님</text></g>
+      <!-- 직원 -->
+      <use href="#staff" x="770" y="130" width="106" height="212"/>
+      <g class="t"><rect x="758" y="352" width="120" height="38" rx="19" fill="#6B3FA0"/><text x="818" y="377" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">③ 태블릿</text></g>
+      <!-- 프린터 -->
+      <rect x="896" y="268" width="92" height="64" rx="4" fill="#CDBFD6"/>
+      <use href="#printer" x="890" y="204" width="104" height="78"/>
+      <use href="#pcard" x="926" y="176" width="30" height="45"/>
+      <g class="t"><text x="940" y="377" text-anchor="middle" font-size="17" font-weight="700" fill="#2B2230">④ 출력기</text></g>
+    </svg>
+    <div class="col" style="width:70mm; justify-content:center">
+      <div class="card"><h3>① 큰 세로 화면</h3><p>광고, 문이 열리는 영상, 손님만의 영상이 나오는 화면</p></div>
+      <div class="card"><h3>② 뇌 반응 화면</h3><p>머리띠가 읽은 반응이 실시간으로 움직이는 55인치 화면</p></div>
+      <div class="card"><h3>③ 태블릿</h3><p>직원에게 "지금 할 일"을 한 줄씩 알려 줍니다</p></div>
+      <div class="card"><h3>④ 카드 출력기</h3><p>손님 이름이 들어간 카드를 뽑는 사진 인화기</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>마음의 방 — 향기가 나만의 영상이 되기까지</span><span>3</span></div>
+</section>
+
+<!-- ═══════════════ 4. 장면 1: 머리띠·동의·이름 ═══════════════ -->
+<section class="page">
+  <div class="kicker">장면 1</div>
+  <h1><span class="num">1</span>머리띠를 쓰고, 서명하고, 이름을 알려 줍니다<span class="time">약 1분</span></h1>
+  <p class="lead">머리띠를 쓰는 순간부터 "향을 맡기 전 평소 상태"를 조용히 읽기 시작합니다.</p>
+  <div class="grid3">
+    <div class="card">
+      <svg viewBox="0 0 300 220">
+        <use href="#guest" x="24" y="14" width="140" height="198"/>
+        <g transform="translate(176 40)">
+          <rect width="112" height="140" rx="12" fill="#F7F1FB" stroke="#E8DDD6"/>
+          <g font-size="13" class="t" fill="#6E6474"><text x="40" y="34">왼쪽 귀</text><text x="40" y="66">왼쪽 이마</text><text x="40" y="98">오른쪽 이마</text><text x="40" y="130">오른쪽 귀</text></g>
+          <circle cx="22" cy="29" r="9" fill="#58BFAE"/><circle cx="22" cy="61" r="9" fill="#58BFAE"/><circle cx="22" cy="93" r="9" fill="#E9A93B"/><circle cx="22" cy="125" r="9" fill="#58BFAE"/>
+        </g>
+      </svg>
+      <h3>머리띠 착용</h3><p>태블릿에 네 군데 접촉 상태가 초록불로 보입니다. 다 켜지면 "착용 확인"을 누릅니다.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 300 220">
+        <use href="#tablet" x="30" y="20" width="240" height="176"/>
+        <rect x="60" y="48" width="130" height="8" rx="4" fill="#2B2230"/>
+        <rect x="60" y="66" width="180" height="5" rx="2.5" fill="#CDBFD6"/><rect x="60" y="78" width="168" height="5" rx="2.5" fill="#CDBFD6"/><rect x="60" y="90" width="176" height="5" rx="2.5" fill="#CDBFD6"/>
+        <rect x="60" y="106" width="180" height="56" rx="6" fill="#FBF7F4" stroke="#E8DDD6" stroke-dasharray="4 4"/>
+        <path d="M76 146 q10 -34 22 -8 q8 16 16 -10 q6 -14 14 6 q8 18 22 -12 q10 -12 22 10 q10 12 34 -4" fill="none" stroke="#2B2230" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M232 112 l22 -30 l10 7 l-22 30 l-12 4 z" fill="#E9A93B"/>
+      </svg>
+      <h3>동의 서명</h3><p>개인정보와 뇌 반응 측정에 대한 안내를 읽고, 태블릿에 손가락으로 서명합니다.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 300 220">
+        <use href="#tablet" x="30" y="20" width="240" height="176"/>
+        <text x="150" y="76" text-anchor="middle" font-size="16" fill="#6E6474">카드에 넣을 이름</text>
+        <rect x="68" y="92" width="164" height="42" rx="8" fill="#FBF7F4" stroke="#6B3FA0" stroke-width="2"/>
+        <text x="84" y="121" font-size="22" font-weight="800" fill="#2B2230">김 하 늘</text><rect x="174" y="102" width="2.5" height="24" fill="#6B3FA0"/>
+        <rect x="108" y="146" width="84" height="24" rx="12" fill="#2B2230"/><text x="150" y="163" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">다음</text>
+      </svg>
+      <h3>이름 입력</h3><p>마지막에 받는 카드에 이름이 들어갑니다. 이름은 측정 기록과 따로 보관합니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span>마음의 방 — 향기가 나만의 영상이 되기까지</span><span>4</span></div>
+</section>
+
+<!-- ═══════════════ 5. 장면 2: 향 ═══════════════ -->
+<section class="page">
+  <div class="kicker">장면 2</div>
+  <h1><span class="num">2</span>고른 향을 맡는 5초가 가장 중요합니다<span class="time">5초</span></h1>
+  <p class="lead">향을 맡기 전과 맡은 뒤를 비교해서, 그 향이 손님에게 어떤 느낌이었는지 네 가지 중 하나로 읽습니다.</p>
+  <div class="stage">
+    <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet">
+      <!-- 제품 6종 -->
+      <g transform="translate(20 30)">
+        <rect width="250" height="300" rx="18" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <text x="125" y="40" text-anchor="middle" font-size="19" font-weight="800">어떤 향을 고르셨나요?</text>
+        <g>
+          <use href="#bottle" x="26" y="62" width="56" height="84" color="#FF9EB0"/><use href="#bottle" x="97" y="62" width="56" height="84" color="#58BFAE"/><use href="#bottle" x="168" y="62" width="56" height="84" color="#7A3B8F"/>
+          <use href="#bottle" x="26" y="170" width="56" height="84" color="#E7C9A0"/><use href="#bottle" x="97" y="170" width="56" height="84" color="#D2264F"/><use href="#bottle" x="168" y="170" width="56" height="84" color="#B9A9C4"/>
+          <rect x="161" y="56" width="70" height="98" rx="12" fill="none" stroke="#2B2230" stroke-width="3.5"/>
+        </g>
+        <text x="125" y="284" text-anchor="middle" font-size="15" fill="#6E6474">직원이 태블릿에서 눌러 줍니다</text>
+      </g>
+      <path d="M284 180 H326" stroke="#2B2230" stroke-width="3" marker-end="url(#arr)"/>
+      <!-- 맡기 -->
+      <g transform="translate(340 30)">
+        <rect width="250" height="300" rx="18" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <use href="#guest" x="16" y="62" width="150" height="212"/>
+        <use href="#bottle" x="168" y="96" width="50" height="75" color="#7A3B8F"/>
+        <path d="M164 110 q-18 -6 -26 6 M166 126 q-20 0 -30 14" fill="none" stroke="#FFB199" stroke-width="4" stroke-linecap="round"/>
+        <text x="125" y="40" text-anchor="middle" font-size="19" font-weight="800">"지금 맡아 보세요"</text>
+        <circle cx="206" cy="232" r="30" fill="none" stroke="#EFE7F8" stroke-width="8"/><path d="M206 202 a30 30 0 1 1 -28.5 20.7" fill="none" stroke="#6B3FA0" stroke-width="8" stroke-linecap="round"/>
+        <text x="206" y="240" text-anchor="middle" font-size="22" font-weight="800" fill="#6B3FA0">5</text>
+      </g>
+      <path d="M604 180 H646" stroke="#2B2230" stroke-width="3" marker-end="url(#arr)"/>
+      <!-- 네 가지 느낌 -->
+      <g transform="translate(660 30)">
+        <rect width="320" height="300" rx="18" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <text x="160" y="40" text-anchor="middle" font-size="19" font-weight="800">네 가지 느낌 중 하나</text>
+        <g font-size="21" font-weight="800" text-anchor="middle">
+          <rect x="22" y="62" width="134" height="100" rx="14" fill="#FFE3EA"/><text x="89" y="108" fill="#C22F5B">설렘</text><text x="89" y="134" font-size="13" font-weight="500" fill="#6E6474">밝고 활기찬</text>
+          <rect x="164" y="62" width="134" height="100" rx="14" fill="#FFF0D6"/><text x="231" y="108" fill="#B57A12">편안함</text><text x="231" y="134" font-size="13" font-weight="500" fill="#6E6474">따뜻하고 포근한</text>
+          <rect x="22" y="170" width="134" height="100" rx="14" fill="#E3F5F1"/><text x="89" y="216" fill="#1F8D7B">또렷함</text><text x="89" y="242" font-size="13" font-weight="500" fill="#6E6474">선명하고 또렷한</text>
+          <rect x="164" y="170" width="134" height="100" rx="14" fill="#EFE7F8"/><text x="231" y="216" fill="#6B3FA0">차분함</text><text x="231" y="242" font-size="13" font-weight="500" fill="#6E6474">잔잔하고 깊은</text>
+        </g>
+        <rect x="18" y="58" width="142" height="108" rx="17" fill="none" stroke="#E2507A" stroke-width="4"/>
+        <use href="#spark" x="140" y="46" width="26" height="26" color="#E9A93B"/>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>네 가지 느낌은 모두 좋은 말로만 전달합니다. "정확한 감정 판독"이 아니라 "가장 가까운 느낌으로 해석"입니다.</span><span>5</span></div>
+</section>
+
+<!-- ═══════════════ 6. 장면 3: 광고 보는 동안 ═══════════════ -->
+<section class="page">
+  <div class="kicker">장면 3</div>
+  <h1><span class="num">3</span>손님이 광고를 보는 동안, 뒤에서는 영상을 만듭니다<span class="time">1분 45초</span></h1>
+  <p class="lead">브랜드 광고(60초)와 문이 열리는 영상(45초)이 기다림을 가려 줍니다. 손님은 기다린다고 느끼지 않습니다.</p>
+  <div class="stage">
+    <svg viewBox="0 0 1000 390" preserveAspectRatio="xMidYMid meet">
+      <!-- 윗줄: 손님이 보는 것 -->
+      <text x="20" y="28" font-size="19" font-weight="800" fill="#E2507A">손님이 보는 것</text>
+      <g transform="translate(20 44)">
+        <rect width="520" height="118" rx="16" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <rect x="16" y="14" width="64" height="90" rx="5" fill="url(#gAd)"/><use href="#bottle" x="32" y="34" width="32" height="48" color="#B4583E"/>
+        <text x="98" y="52" font-size="22" font-weight="800">브랜드 광고 영상</text><text x="98" y="80" font-size="16" fill="#6E6474">60초 · 직원이 "재생"을 누르면 시작</text>
+      </g>
+      <path d="M548 103 H574" stroke="#2B2230" stroke-width="3" marker-end="url(#arr)"/>
+      <g transform="translate(584 44)">
+        <rect width="396" height="118" rx="16" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <rect x="16" y="14" width="64" height="90" rx="5" fill="#2B2230"/><path d="M36 104 V40 Q36 30 46 30 H62 V104 Z" fill="#FFD9C7"/><path d="M46 30 L62 24 V104 H46 Z" fill="#6B3FA0"/>
+        <text x="98" y="52" font-size="22" font-weight="800">문이 열리는 영상</text><text x="98" y="80" font-size="16" fill="#6E6474">45초 · 끝에서 화면이 어두워짐</text>
+      </g>
+      <!-- 가운데 시간축 -->
+      <rect x="20" y="186" width="960" height="8" rx="4" fill="#E8DDD6"/>
+      <rect x="20" y="186" width="548" height="8" rx="4" fill="#E2507A" opacity=".55"/><rect x="568" y="186" width="412" height="8" rx="4" fill="#6B3FA0" opacity=".55"/>
+      <g font-size="14" fill="#6E6474"><text x="20" y="214">0초</text><text x="548" y="214">60초</text><text x="940" y="214">105초</text></g>
+      <!-- 아랫줄: 뒤에서 일어나는 일 -->
+      <text x="20" y="250" font-size="19" font-weight="800" fill="#6B3FA0">뒤에서 일어나는 일</text>
+      <g transform="translate(20 264)">
+        <rect width="208" height="112" rx="16" fill="#F7F1FB" stroke="#DCCDEB" stroke-width="2"/>
+        <rect x="16" y="22" width="48" height="68" rx="5" fill="url(#gSwamp)"/><rect x="26" y="14" width="48" height="68" rx="5" fill="url(#gPeach)" opacity=".9"/>
+        <text x="90" y="46" font-size="17" font-weight="800">그림 고르기</text><text x="90" y="70" font-size="13" fill="#6E6474">향 + 느낌에 맞는</text><text x="90" y="88" font-size="13" fill="#6E6474">그림 한 장</text>
+      </g>
+      <path d="M234 320 H254" stroke="#6B3FA0" stroke-width="3" marker-end="url(#arrp)"/>
+      <g transform="translate(262 264)">
+        <rect width="290" height="112" rx="16" fill="#F7F1FB" stroke="#DCCDEB" stroke-width="2"/>
+        <use href="#cloud" x="8" y="12" width="124" height="88"/>
+        <text x="140" y="42" font-size="17" font-weight="800">영상으로 만들기</text><text x="140" y="64" font-size="13" fill="#6E6474">그림이 8초짜리</text><text x="140" y="81" font-size="13" fill="#6E6474">움직이는 영상으로</text><text x="140" y="100" font-size="13" font-weight="700" fill="#6B3FA0">약 1분 20초</text>
+      </g>
+      <path d="M558 320 H578" stroke="#6B3FA0" stroke-width="3" marker-end="url(#arrp)"/>
+      <g transform="translate(586 264)">
+        <rect width="190" height="112" rx="16" fill="#F7F1FB" stroke="#DCCDEB" stroke-width="2"/>
+        <rect x="18" y="22" width="44" height="68" rx="5" fill="url(#gSwamp)"/><use href="#ok" x="44" y="66" width="30" height="30"/>
+        <text x="84" y="46" font-size="17" font-weight="800">확인·다듬기</text><text x="84" y="70" font-size="13" fill="#6E6474">화면 크기에</text><text x="84" y="88" font-size="13" fill="#6E6474">맞추고 색 보정</text>
+      </g>
+      <g transform="translate(790 264)">
+        <rect width="190" height="112" rx="16" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <use href="#monitor" x="10" y="20" width="76" height="54"/>
+        <text x="96" y="46" font-size="17" font-weight="800">광고 반응</text><text x="96" y="70" font-size="13" fill="#6E6474">집중·흥미를</text><text x="96" y="88" font-size="13" fill="#6E6474">함께 기록</text>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>광고를 보는 동안의 집중·흥미 반응은 손님별로 저장되어, 나중에 광고 효과를 살펴보는 자료가 됩니다.</span><span>6</span></div>
+</section>
+
+<!-- ═══════════════ 7. 장면 4: 나만의 영상 ═══════════════ -->
+<section class="page">
+  <div class="kicker">장면 4</div>
+  <h1><span class="num">4</span>문이 열리고, 나만의 영상이 서서히 나타납니다<span class="time">약 17초</span></h1>
+  <p class="lead">화면이 어두워졌다가 영상이 부드럽게 떠오르고, 한 번 더 반복됩니다. 같은 영상을 보는 손님은 없습니다.</p>
+  <div class="stage">
+    <svg viewBox="0 0 1000 360" preserveAspectRatio="xMidYMid meet">
+      <g>
+        <use href="#ledframe" x="20" y="10" width="170" height="272"/><rect x="33" y="23" width="144" height="230" rx="2" fill="#2B2230"/>
+        <path d="M70 253 V86 Q70 62 94 62 H140 V253 Z" fill="#FFD9C7"/><path d="M96 62 L140 46 V253 H96 Z" fill="#6B3FA0"/><circle cx="106" cy="160" r="5" fill="#E9A93B"/>
+        <text x="105" y="318" text-anchor="middle" font-size="19" font-weight="800">문이 열림</text>
+      </g>
+      <path d="M200 146 H228" stroke="#2B2230" stroke-width="3" marker-end="url(#arr)"/>
+      <g>
+        <use href="#ledframe" x="240" y="10" width="170" height="272"/><rect x="253" y="23" width="144" height="230" rx="2" fill="#0D0912"/>
+        <text x="325" y="318" text-anchor="middle" font-size="19" font-weight="800">어두워짐</text>
+      </g>
+      <path d="M420 146 H448" stroke="#2B2230" stroke-width="3" marker-end="url(#arr)"/>
+      <g>
+        <use href="#ledframe" x="460" y="10" width="170" height="272"/><rect x="473" y="23" width="144" height="230" rx="2" fill="url(#gSwamp)" opacity=".55"/>
+        <circle cx="568" cy="84" r="20" fill="#FFD9C7" opacity=".55"/><path d="M473 190 q38 -34 72 -8 t72 -16 v87 h-144 z" fill="#2A1242" opacity=".4"/>
+        <text x="545" y="318" text-anchor="middle" font-size="19" font-weight="800">서서히 등장</text>
+      </g>
+      <path d="M640 146 H668" stroke="#2B2230" stroke-width="3" marker-end="url(#arr)"/>
+      <g>
+        <use href="#ledframe" x="680" y="10" width="170" height="272"/><rect x="693" y="23" width="144" height="230" rx="2" fill="url(#gSwamp)"/>
+        <circle cx="788" cy="84" r="20" fill="#FFD9C7"/><path d="M693 190 q38 -34 72 -8 t72 -16 v87 h-144 z" fill="#2A1242" opacity=".75"/>
+        <use href="#spark" x="716" y="60" width="18" height="18" color="#fff"/><use href="#spark" x="806" y="150" width="14" height="14" color="#FFB199"/>
+        <text x="765" y="318" text-anchor="middle" font-size="19" font-weight="800">나만의 영상</text>
+      </g>
+      <g transform="translate(880 96)">
+        <path d="M14 78 a42 42 0 1 1 22 26" fill="none" stroke="#6B3FA0" stroke-width="7" stroke-linecap="round"/>
+        <path d="M22 116 l18 -6 l-4 -18 z" fill="#6B3FA0"/>
+        <text x="56" y="72" text-anchor="middle" font-size="28" font-weight="800" fill="#6B3FA0">×2</text>
+        <text x="56" y="152" text-anchor="middle" font-size="16" fill="#6E6474">두 번 보여 줌</text>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>영상이 나오는 동안 카드 출력이 자동으로 시작됩니다.</span><span>7</span></div>
+</section>
+
+<!-- ═══════════════ 8. 장면 5: 카드 ═══════════════ -->
+<section class="page">
+  <div class="kicker">장면 5</div>
+  <h1><span class="num">5</span>이름이 적힌 카드를 받아 갑니다</h1>
+  <p class="lead">영상이 끝나면 카드가 이미 나와 있습니다. 직원이 카드를 건네고 머리띠를 받으면 끝. 태블릿은 첫 화면으로 돌아갑니다.</p>
+  <div class="stage">
+    <div style="flex:0 0 40%; display:flex; align-items:center; justify-content:center; gap:5mm; min-width:0">
+      <img src="img/card_sample.jpg" alt="출력 카드 견본" style="height:100%; max-height:118mm; border-radius:3mm; box-shadow:0 1.5mm 6mm rgba(43,34,48,.22)">
+    </div>
+    <div class="col" style="flex:1; justify-content:center">
+      <div class="card"><h3>① 향을 맡았을 때의 감정</h3><p>설렘 · 편안함 · 또렷함 · 차분함 중 손님에게 가장 가까웠던 느낌과 짧은 글</p></div>
+      <div class="card"><h3>② 고른 향에 대한 소개</h3><p>향마다 미리 준비해 둔 짧은 소개 글 (브랜드에서 확인해 주실 문구)</p></div>
+      <div class="card"><h3>③ 이름과 지금 시각</h3><p>"나만을 위해 방금 만든 것"이라는 느낌을 주는 부분</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>왼쪽은 실제로 출력되는 카드의 견본입니다 (문구·디자인은 브랜드 확인 후 확정). 크기: 4×6인치 사진 인화지</span><span>8</span></div>
+</section>
+
+
+<!-- ═══════════════ 실제 화면 ═══════════════ -->
+<section class="page">
+  <div class="kicker">실제 화면</div>
+  <h1>지금 만들어져 있는 화면입니다</h1>
+  <p class="lead">아래는 시험 운영에서 그대로 찍은 것입니다. 영상과 그림은 임시 자리표시이고, 브랜드 자료를 받으면 교체됩니다.</p>
+  <div class="stage" style="gap:6mm; align-items:center">
+    <div style="flex:1.25; min-width:0">
+      <img src="img/op_sniffing.jpg" alt="" style="width:100%; border-radius:3mm; border:.3mm solid var(--line); display:block">
+      <div style="font-size:11pt; font-weight:800; margin-top:2.5mm">직원 태블릿 <span style="font-weight:500; color:var(--muted); font-size:10pt">— 지금 할 일을 한 줄로</span></div>
+    </div>
+    <div style="flex:1.75; min-width:0">
+      <img src="img/live_vis_reveal.jpg" alt="" style="width:100%; border-radius:3mm; display:block">
+      <div style="font-size:11pt; font-weight:800; margin-top:2.5mm">뇌 반응 화면 <span style="font-weight:500; color:var(--muted); font-size:10pt">— 분석이 끝나고 느낌이 공개되는 순간</span></div>
+    </div>
+    <div style="flex:0.62; min-width:0">
+      <img src="img/led_intro.jpg" alt="" style="width:100%; border-radius:2mm; display:block">
+      <div style="font-size:11pt; font-weight:800; margin-top:2.5mm">큰 화면 <span style="font-weight:500; color:var(--muted); font-size:10pt">— 문 열림</span></div>
+    </div>
+    <div style="flex:0.62; min-width:0">
+      <img src="img/led_personal.jpg" alt="" style="width:100%; border-radius:2mm; display:block">
+      <div style="font-size:11pt; font-weight:800; margin-top:2.5mm">큰 화면 <span style="font-weight:500; color:var(--muted); font-size:10pt">— 나만의 영상</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>화면의 색·글꼴·문구는 브랜드 가이드를 받은 뒤 디자이너가 다듬습니다.</span><span>9</span></div>
+</section>
+
+<!-- ═══════════════ 9. 문제가 생겨도 ═══════════════ -->
+<section class="page">
+  <div class="kicker">안전장치</div>
+  <h1>문제가 생겨도 손님 앞에서는 멈추지 않습니다</h1>
+  <p class="lead">어떤 경우에도 손님은 "남과 다른 나만의 영상"을 보고 카드를 받아 갑니다.</p>
+  <div class="grid3">
+    <div class="card">
+      <svg viewBox="0 0 300 200">
+        <use href="#guest" x="14" y="20" width="118" height="167"/>
+        <path d="M130 70 q16 -8 30 0" fill="none" stroke="#CDBFD6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+        <use href="#warn" x="134" y="38" width="28" height="28"/>
+        <path d="M170 110 H196" stroke="#2B2230" stroke-width="3" marker-end="url(#arr)"/>
+        <rect x="204" y="62" width="84" height="96" rx="12" fill="#F7F1FB" stroke="#DCCDEB" stroke-width="2"/>
+        <path d="M214 100 q6 -16 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="#58BFAE" stroke-width="3" stroke-linecap="round"/>
+        <path d="M214 128 q8 -12 16 0 t16 0 t16 0 t16 0" fill="none" stroke="#E2507A" stroke-width="3" stroke-linecap="round"/>
+        <use href="#ok" x="270" y="48" width="26" height="26"/>
+      </svg>
+      <h3>머리띠 연결이 끊기면</h3><p>자동으로 준비된 신호로 바꿔 계속 진행합니다. 화면도 멈추지 않습니다.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 300 200">
+        <use href="#cloud" x="8" y="40" width="130" height="93"/><use href="#warn" x="106" y="34" width="28" height="28"/>
+        <path d="M150 100 H176" stroke="#2B2230" stroke-width="3" marker-end="url(#arr)"/>
+        <g transform="translate(186 28)">
+          <rect x="24" y="0" width="64" height="100" rx="6" fill="url(#gRose)" opacity=".5"/><rect x="12" y="12" width="64" height="100" rx="6" fill="url(#gForest)" opacity=".75"/><rect x="0" y="24" width="64" height="100" rx="6" fill="url(#gPeach)"/>
+          <path d="M26 64 l16 10 l-16 10 z" fill="#fff"/><use href="#ok" x="50" y="106" width="26" height="26"/>
+        </g>
+      </svg>
+      <h3>영상 만들기에 실패하면</h3><p>미리 만들어 둔 영상 중에서, 지금까지 가장 덜 나온 영상을 바로 틉니다.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 300 200">
+        <g transform="translate(18 26)">
+          <rect x="0" y="0" width="54" height="84" rx="6" fill="url(#gPeach)"/><rect x="66" y="0" width="54" height="84" rx="6" fill="url(#gSwamp)"/><rect x="132" y="0" width="54" height="84" rx="6" fill="url(#gForest)"/><rect x="198" y="0" width="54" height="84" rx="6" fill="url(#gRose)"/>
+          <g font-size="15" font-weight="800" text-anchor="middle" fill="#6B3FA0"><text x="27" y="112">3번</text><text x="93" y="112">3번</text><text x="159" y="112">3번</text><text x="225" y="112">2번</text></g>
+          <rect x="194" y="-4" width="62" height="92" rx="9" fill="none" stroke="#E2507A" stroke-width="3.5"/>
+          <text x="225" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#E2507A">다음은 이것</text>
+        </g>
+      </svg>
+      <h3>모든 그림을 고르게</h3><p>그림과 영상 문구는 덜 쓰인 것부터 고릅니다. 같은 것만 반복되지 않습니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span>직원 태블릿에는 "대체 신호 사용 중" 같은 상태가 작게 표시됩니다. 손님 화면에는 보이지 않습니다.</span><span>10</span></div>
+</section>
+
+<!-- ═══════════════ 10. 브랜드 준비물 ═══════════════ -->
+<section class="page">
+  <div class="kicker">부탁드립니다</div>
+  <h1>브랜드에서 준비해 주실 것</h1>
+  <p class="lead">모든 영상과 그림은 <b style="color:var(--ink)">세로</b>로 부탁드립니다. 큰 화면이 세로로 긴 모양입니다.</p>
+  <div class="grid4">
+    <div class="card">
+      <svg viewBox="0 0 200 150"><rect x="68" y="8" width="64" height="112" rx="6" fill="url(#gAd)" stroke="#2B2230" stroke-width="2.5"/><path d="M90 52 l24 13 l-24 13 z" fill="#2B2230"/><text x="100" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#6B3FA0">60초 · 세로</text></svg>
+      <span class="tag need">필요</span><h3>브랜드 광고 영상</h3><p>손님이 향을 맡은 직후 보는 영상</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 150"><rect x="68" y="8" width="64" height="112" rx="6" fill="#2B2230"/><path d="M86 120 V48 Q86 36 98 36 H116 V120 Z" fill="#FFD9C7"/><path d="M98 36 L116 28 V120 H98 Z" fill="#6B3FA0"/><text x="100" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#6B3FA0">45초 · 세로</text></svg>
+      <span class="tag need">필요</span><h3>문이 열리는 영상</h3><p>문을 열고 나가는 장면으로 끝나는 영상</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 150"><use href="#bottle" x="14" y="26" width="44" height="66" color="#FF9EB0"/><use href="#bottle" x="48" y="26" width="44" height="66" color="#58BFAE"/><use href="#bottle" x="82" y="26" width="44" height="66" color="#7A3B8F"/><use href="#bottle" x="116" y="26" width="44" height="66" color="#E7C9A0"/><use href="#bottle" x="150" y="26" width="44" height="66" color="#D2264F"/><text x="100" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="#C22F5B">5종 확인 · 6번째는?</text></svg>
+      <span class="tag need">필요</span><h3>여섯 번째 향</h3><p>이름, 분위기, 향 소개 글</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 150"><rect x="30" y="14" width="56" height="92" rx="5" fill="url(#gSwamp)"/><rect x="72" y="24" width="56" height="92" rx="5" fill="url(#gPeach)"/><rect x="114" y="34" width="56" height="92" rx="5" fill="url(#gForest)"/></svg>
+      <span class="tag need">필요</span><h3>세로 컨셉 그림</h3><p>향마다 5장 이상. 지금 받은 것은 가로 그림입니다</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 150"><circle cx="50" cy="56" r="22" fill="#E2507A"/><circle cx="100" cy="56" r="22" fill="#6B3FA0"/><circle cx="150" cy="56" r="22" fill="#FFB199"/><text x="100" y="124" text-anchor="middle" font-size="30" font-weight="800" fill="#2B2230">가 Aa</text></svg>
+      <span class="tag need">필요</span><h3>브랜드 가이드</h3><p>로고, 색, 글꼴. 화면과 카드 디자인에 씁니다</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 150"><use href="#pcard" x="66" y="6" width="68" height="101"/><path d="M126 112 l22 -30 l10 7 l-22 30 l-12 4 z" fill="#E9A93B"/></svg>
+      <span class="tag need">확인</span><h3>카드·감정 문구</h3><p>네 가지 느낌의 글과 향 소개 글을 승인해 주세요</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 150"><rect x="52" y="14" width="96" height="118" rx="8" fill="#fff" stroke="#2B2230" stroke-width="2.5"/><rect x="66" y="34" width="68" height="6" rx="3" fill="#CDBFD6"/><rect x="66" y="50" width="60" height="6" rx="3" fill="#CDBFD6"/><rect x="66" y="66" width="64" height="6" rx="3" fill="#CDBFD6"/><path d="M70 110 q10 -22 18 -4 q6 10 12 -8 q8 -10 26 6" fill="none" stroke="#2B2230" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="tag need">확인</span><h3>동의서 문안</h3><p>초안을 드립니다. 법무 검토와 보관 기간 결정이 필요합니다</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 150"><g fill="none" stroke="#2B2230" stroke-width="7" stroke-linecap="round"><path d="M44 66 q56 -50 112 0"/><path d="M64 88 q36 -30 72 0"/><path d="M84 108 q16 -12 32 0"/></g><circle cx="100" cy="126" r="7" fill="#E2507A"/></svg>
+      <span class="tag need">필요</span><h3>안정적인 인터넷</h3><p>영상을 인터넷으로 만듭니다. 유선 + 예비 회선 권장</p>
+    </div>
+  </div>
+  <div class="foot"><span>우리가 만드는 것: 그림 2,400장, 대기·종료 화면, 예비 영상, 뇌 반응 화면, 태블릿 화면, 카드 디자인</span><span>11</span></div>
+</section>
+
+<!-- ═══════════════ 11. 시간표 ═══════════════ -->
+<section class="page">
+  <div class="kicker">시간표</div>
+  <h1>한 분에 약 3분 30초, 한 시간에 15~17분</h1>
+  <p class="lead">영상은 한 번에 한 편만 만들 수 있어서, 손님은 한 분씩 차례로 모십니다.</p>
+  <div class="stage">
+    <svg viewBox="0 0 1000 330" preserveAspectRatio="xMidYMid meet">
+      <g font-size="17" font-weight="800" fill="#fff" text-anchor="middle">
+        <rect x="20" y="40" width="250" height="76" rx="14" fill="#2B2230"/><text x="145" y="74">머리띠 · 서명 · 이름</text><text x="145" y="100" font-size="14" font-weight="500" fill="#CDBFD6">약 60초</text>
+        <rect x="278" y="40" width="46" height="76" rx="14" fill="#E2507A"/><text x="301" y="85" font-size="14">향</text>
+        <rect x="332" y="40" width="250" height="76" rx="14" fill="#E9A93B"/><text x="457" y="74" fill="#2B2230">브랜드 광고</text><text x="457" y="100" font-size="14" font-weight="500" fill="#5C4310">60초</text>
+        <rect x="590" y="40" width="188" height="76" rx="14" fill="#6B3FA0"/><text x="684" y="74">문이 열리는 영상</text><text x="684" y="100" font-size="14" font-weight="500" fill="#E0D2F0">45초</text>
+        <rect x="786" y="40" width="74" height="76" rx="14" fill="#58BFAE"/><text x="823" y="74" font-size="15">나만의</text><text x="823" y="96" font-size="15">영상</text>
+        <rect x="868" y="40" width="112" height="76" rx="14" fill="#B9A9C4"/><text x="924" y="74" fill="#2B2230">카드 · 인사</text><text x="924" y="100" font-size="14" font-weight="500" fill="#3A2E45">약 30초</text>
+      </g>
+      <g>
+        <path d="M324 150 V176 H786 V150" fill="none" stroke="#6B3FA0" stroke-width="3" stroke-linecap="round"/>
+        <rect x="412" y="160" width="286" height="34" rx="17" fill="#EFE7F8"/><text x="555" y="183" text-anchor="middle" font-size="16" font-weight="800" fill="#6B3FA0">이 사이에 영상을 만듭니다 (약 1분 30초)</text>
+      </g>
+      <g transform="translate(20 226)">
+        <rect width="300" height="90" rx="16" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <text x="24" y="38" font-size="15" fill="#6E6474">한 시간</text><text x="24" y="72" font-size="28" font-weight="800">15~17분</text>
+      </g>
+      <g transform="translate(350 226)">
+        <rect width="300" height="90" rx="16" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <text x="24" y="38" font-size="15" fill="#6E6474">하루 100분을 모시려면</text><text x="24" y="72" font-size="28" font-weight="800">약 6시간 운영</text>
+      </g>
+      <g transform="translate(680 226)">
+        <rect width="300" height="90" rx="16" fill="#fff" stroke="#E8DDD6" stroke-width="2"/>
+        <text x="24" y="38" font-size="15" fill="#6E6474">영상 제작 비용</text><text x="24" y="72" font-size="28" font-weight="800">한 편 약 1,050원</text>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><span>시간은 시험 운영에서 잰 값 기준이며, 현장 리허설에서 다시 확인합니다. 비용은 환율 1,400원 기준.</span><span>12</span></div>
+</section>
+
+</body>
+</html>

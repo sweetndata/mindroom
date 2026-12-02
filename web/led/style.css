@@ -1,0 +1,36 @@
+/* LED 640x1024 재생 화면. 전환 곡선/색은 여기 변수에서 조정 (시간은 서버가 보내는 fade_in_s / fade_out_s). */
+:root {
+  --led-w: 640px;
+  --led-h: 1024px;
+  --led-bg: #000;
+  --led-ease: ease-in-out;          /* 페이드 곡선: linear / ease-in-out / cubic-bezier(...) */
+  --led-fit: cover;                 /* 영상 맞춤: cover(꽉 채움) / contain */
+  --led-caption-bg: rgba(0, 0, 0, .7);
+  --led-caption-ink: #fff;
+  --led-caption-size: 13px;
+}
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--led-bg); overflow: hidden; cursor: none;
+  user-select: none; -webkit-user-select: none;
+}
+#stage {
+  position: absolute; left: 0; top: 0;
+  width: var(--led-w); height: var(--led-h);
+  background: var(--led-bg); overflow: hidden;
+  transform-origin: 0 0;
+  transform: translate(var(--x, 0px), var(--y, 0px)) scale(var(--s, 1));
+}
+#stage > video, #stage > img, #stage > canvas {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  object-fit: var(--led-fit); background: var(--led-bg);
+  opacity: 0; border: 0; outline: 0; pointer-events: none;
+}
+video::-webkit-media-controls { display: none !important; }
+#demo-caption {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+  padding: 8px 10px; box-sizing: border-box;
+  background: var(--led-caption-bg); color: var(--led-caption-ink);
+  font: var(--led-caption-size)/1.35 Consolas, "Malgun Gothic", monospace;
+  white-space: pre; overflow: hidden; pointer-events: none;
+}

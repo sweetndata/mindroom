@@ -1,0 +1,17 @@
+# 시간 압축 설정 (연속 세션 시험용).   mindroom run --mode sim --config config/test_soak.yaml
+mindroom:
+  eeg:
+    baseline_discard_s: 0.3
+    baseline_min_s: 2.0
+    wear_override_after_s: 1
+  media:
+    max_loading_wait_s: 3
+    end_hold_s: 0.5
+  generation:
+    sim_delay_s: 1
+  session:
+    finish_timeout_s: 1
+  demo:
+    ad_s: 2
+    intro_s: 2
+    loading_s: 2
